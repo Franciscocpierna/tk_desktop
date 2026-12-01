@@ -1,13 +1,17 @@
-# Em Python, usar self faz parte do padrão da linguagem para acessar e alterar atributos de cada instância. E quando o assunto é get e set, o Python tem duas formas muito comuns:
+# Em Python, usar self faz parte do padrão da linguagem para acessar e alterar atributos de cada instância. 
+# E quando o assunto é get e set, o Python tem duas formas muito comuns:
 
 # Métodos explícitos (get_... e set_...) — bem direto, lembra o estilo clássico de outras linguagens.
 
-# @property e @<atributo>.setter — o jeito mais idiomático em Python, pois permite validar/calcular valores no set/get sem precisar mudar a chamada para obj.get_x() ou obj.set_x(10).
+# @property e @<atributo>.setter — o jeito mais idiomático em Python, pois permite validar/calcular 
+# valores no set/get sem precisar mudar a chamada para obj.get_x() ou obj.set_x(10).
 
-# Abaixo tem um exemplo completo com @property + setter e também como fica com get_... / set_..., reutilizando instâncias dentro de um sistema.
+# Abaixo tem um exemplo completo com @property + setter e também como fica com get_... / set_..., 
+# reutilizando instâncias dentro de um sistema.
 
 # Exemplo prático em Python (usando self e @property / setter)
-# Imagine uma classe de parâmetros de orçamento/cálculo que você instancia várias vezes no sistema (para cenários ou clientes diferentes):
+# Imagine uma classe de parâmetros de orçamento/cálculo que você instancia várias vezes no sistema 
+# (para cenários ou clientes diferentes):
 
 
 
@@ -63,10 +67,13 @@ print("Padrão:", padrao.calcular_valor_final(1000))
 print("Promoção:", promocao.calcular_valor_final(1000))
 
 
-# Detalhe importante sobre self e nomes internos: perceba que no setter usamos self._taxa_imposto (com underline). Se usássemos self.taxa_imposto = valor dentro do próprio setter, ele chamaria a si mesmo em loop infinito (RecursionError).
+# Detalhe importante sobre self e nomes internos: perceba que no setter usamos self._taxa_imposto 
+# (com underline). Se usássemos self.taxa_imposto = valor dentro do próprio setter, ele chamaria a 
+# si mesmo em loop infinito (RecursionError).
 
 # Se você prefere métodos get_... e set_... explícitos
-# Caso seu padrão de código ou equipe prefira métodos nomeados como get_... e set_..., também funciona perfeitamente com self:
+# Caso seu padrão de código ou equipe prefira métodos nomeados como get_... e set_..., 
+# também funciona perfeitamente com self:
 
 
 
