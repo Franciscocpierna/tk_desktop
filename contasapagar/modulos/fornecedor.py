@@ -15,7 +15,13 @@ import win32api
 import os
 import datetime 
 import shutil
+import traceback
 
+# para acertar as linhas que aparecem número onde ocorreu o erro exe linha 145 pois ela pode mudar
+#  use as linhas abaixo e sempre importe import traceback
+
+#detalhes = traceback.format_exc()
+#messagebox1(f"erro ao conectar com banco de dados {ex}\n\n{detalhes}", manutencao)
 
 largura=1200
 altura=650
@@ -119,7 +125,9 @@ def abrirpdf(arquivo1):
   win32api.ShellExecute(0, "open", arquivo1,None, caminho, 0) 
   
  except Error as ex:
-  messagebox1("Erro ao tentar Abrir linha 41 "+str(ex),janela4)
+  #messagebox1("Erro ao tentar Abrir linha 41 "+str(ex),janela4)
+  detalhes = traceback.format_exc()
+  messagebox1(f"erro ao tentar abrir {arquivo1} {ex}\n\n{detalhes}", janela4)
   return
 
  return
@@ -137,7 +145,9 @@ def imprimepdf(arquivo1):
    win32api.ShellExecute(0, "print", arquivo1, None, caminho, 0)       
    return
   except  Error as ex:
-    messagebox1("Erro ao tentar imprimir linha 59 "+str(ex),janela4)
+    #messagebox1("Erro ao tentar imprimir linha 59 "+str(ex),janela4)
+    detalhes = traceback.format_exc()
+    messagebox1(f"erro ao tentar imprimir {arquivo1} {ex}\n\n{detalhes}", janela4)
     return
 
 
@@ -596,7 +606,12 @@ def consultafor():
       cursor = banco.cursor()
       try:
        codigomem=tela.codigo.get()
-       cursor.execute(f"SELECT * FROM fornecedor WHERE codigo = '{codigomem}'")
+       #cursor.execute(f"SELECT * FROM fornecedor WHERE codigo = '{codigomem}'") assim não deve ser feito
+       cursor.execute("SELECT * FROM fornecedor WHERE codigo = ?", (codigomem,))
+       #ou assim
+       #  sql = "SELECT * FROM fornecedor WHERE codigo = ?"
+       #  cursor.execute(sql, (codigomem,))
+
        sqlres=cursor.fetchall()
        
        
@@ -620,13 +635,17 @@ def consultafor():
             cursor.close()  
             return sqlres 
       except Error as ex: 
-         messagebox1("Erro ao tentar ler o registro linha 519 "+str(ex),manutencao)
+         #messagebox1("Erro ao tentar ler o registro linha 519 "+str(ex),manutencao)
+         detalhes = traceback.format_exc()
+         messagebox1(f"erro ao tentar ler o registro {ex}\n\n{detalhes}", manutencao)
          limpacamposfor()
          cursor.close()
          return sqlres
          
    except Error as ex:
-      messagebox1("Erro ao tentar ao conectar com Banco de Dados contaspagar linha 525 "+str(ex),manutencao)
+      #messagebox1("Erro ao tentar ao conectar com Banco de Dados contaspagar linha 525 "+str(ex),manutencao)
+      detalhes = traceback.format_exc()
+      messagebox1(f"erro ao conectar com banco de dados {ex}\n\n{detalhes}", manutencao)
       limpacamposfor()
       cursor.close()  
       return sqlres   
@@ -770,7 +789,9 @@ def incluirfor():
            messagebox1("Registro não foi gravado",manutencao)
 
    except Error as ex:
-       messagebox1("erro ao conectar com banco de dados linha 653 "+ str(ex),manutencao)
+       #messagebox1("erro ao conectar com banco de dados linha 653 "+ str(ex),manutencao)
+       detalhes = traceback.format_exc()
+       messagebox1(f"erro ao conectar com banco de dados {ex}\n\n{detalhes}", manutencao)
        limpacamposfor()   
        tela.codigo.focus()
        return

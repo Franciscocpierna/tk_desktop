@@ -8,6 +8,7 @@ import shutil
 import os
 import datetime
 from time import sleep
+import traceback
 
 def messagebox1(msg,manutencao):
     toplevel = Toplevel()
@@ -74,7 +75,10 @@ def criartabela2(janela3,sql):
      cursor.close() 
      #cs compra ou serviço
    except Error as ex:
-     messagebox1(str(ex)+ " linha 44 em rotinas",janela3)
+     #messagebox1(str(ex)+ " linha 44 em rotinas",janela3)
+     detalhes = traceback.format_exc() # dessa forma não precisamos colocar linha e nem 
+     # rotina detalhes tem todas informações
+     messagebox1(f"{ex}\n\n{detalhes}", janela3)
      return 
    return 
 
@@ -145,9 +149,10 @@ def lertabela(sql,codigomem,manutencao,mensagem,opcao=0):
        banco = sqlite3.connect('contaspagar.db')
        cursor = banco.cursor()
    except Error as ex:
-       messagebox1("Erro na conexão com Banco de dados linha 115 em rotinas "+str(ex),manutencao)
-       
-       
+       #messagebox1("Erro na conexão com Banco de dados linha 115 em rotinas "+str(ex),manutencao)
+       detalhes = traceback.format_exc() # dessa forma não precisamos colocar linha e nem 
+       # rotina detalhes tem todas informações
+       messagebox1(f"Erro na conexão com Banco de dados, {ex}\n\n{detalhes}", manutencao)
        return sqlres 
    
    try:
@@ -162,10 +167,13 @@ def lertabela(sql,codigomem,manutencao,mensagem,opcao=0):
          return  sqlres   
         
    except Error as ex:
-       messagebox1("Erro na leitura da tabela"+mensagem+"  linha 131 em rotinas "+str(ex),manutencao)
-       
-       
+       #messagebox1("Erro na leitura da tabela"+mensagem+"  linha 131 em rotinas "+str(ex),manutencao)
+       detalhes = traceback.format_exc() # dessa forma não precisamos colocar linha e nem 
+       # rotina detalhes tem todas informações
+       messagebox1(f"Erro na leitura da tabela {mensagem}\n{ex}\n\n{detalhes}", manutencao)
        return sqlres
+       
+      
 
 def lertabela1(sql,codigomem,documentomem,tparcelamem,manutencao,mensagem,opcao=0):
    sqlres=""
@@ -174,10 +182,14 @@ def lertabela1(sql,codigomem,documentomem,tparcelamem,manutencao,mensagem,opcao=
        banco = sqlite3.connect('contaspagar.db')
        cursor = banco.cursor()
    except Error as ex:
-       messagebox1("Erro na conexão com Banco de dados linha 115 em rotinas "+str(ex),manutencao)
+       # messagebox1("Erro na conexão com Banco de dados linha 115 em rotinas "+str(ex),manutencao)
+       detalhes = traceback.format_exc() # dessa forma não precisamos colocar linha e nem 
+       # rotina detalhes tem todas informações
+       messagebox1(f"Erro na conexão com Banco de dados {ex}\n\n{detalhes}", manutencao)
+       return sqlres
        
        
-       return sqlres 
+       
    
    try:
        cursor.execute(sql)
@@ -193,9 +205,10 @@ def lertabela1(sql,codigomem,documentomem,tparcelamem,manutencao,mensagem,opcao=
            # messagebox1("esse "+mensagem+" já  existe não pode incluir ",manutencao)                  
        return sqlres 
    except Error as ex:
-       messagebox1("Erro na leitura da tabela"+mensagem+"  linha 159 em rotinas "+str(ex),manutencao)
-       
-       
+       #messagebox1("Erro na leitura da tabela"+mensagem+"  linha 159 em rotinas "+str(ex),manutencao)
+       detalhes = traceback.format_exc() # dessa forma não precisamos colocar linha e nem 
+       # rotina detalhes tem todas informações
+       messagebox1(f"Erro na leitura da tabela {mensagem}\n{ex}\n\n{detalhes}", manutencao)
        return sqlres
 
 def validar_data(P): #essa rotina pra incluir a / sem digitar usando # 4. Registra cada função separadamente
