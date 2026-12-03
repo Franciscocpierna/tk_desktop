@@ -9,6 +9,23 @@ import os
 import datetime
 from time import sleep
 import traceback
+import inspect
+
+
+
+def funcaomensagem():
+    frame = inspect.currentframe()
+    try:
+        # f_back pega o quadro de quem chamou funcao (a sua rotina atual)
+        chamador = frame.f_back if frame is not None else None
+        if chamador is None:
+            return "desconhecido", 0
+        rotina = chamador.f_code.co_name
+        linha = chamador.f_lineno
+        return rotina, linha
+    finally:
+        # Remove a referência ao frame para evitar ciclo de referência na memória
+        del frame
 
 def messagebox1(msg,manutencao):
     toplevel = Toplevel()

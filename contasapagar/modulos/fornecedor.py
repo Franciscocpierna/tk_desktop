@@ -16,6 +16,7 @@ import os
 import datetime 
 import shutil
 import traceback
+import inspect
 
 # para acertar as linhas que aparecem número onde ocorreu o erro exe linha 145 pois ela pode mudar
 #  use as linhas abaixo e sempre importe import traceback
@@ -88,7 +89,9 @@ def lertabela2(sql,codigomem,manutencao,mensagem,opcao):
        banco = sqlite3.connect('contaspagar.db')
        cursor = banco.cursor()
    except Error as ex:
-       messagebox1("Erro na conexão com Banco de dados linha 60  "+str(ex),manutencao)
+       #messagebox1("Erro na conexão com Banco de dados linha 60  "+str(ex),manutencao) linha substituida pelas 2 abaixo
+       detalhes = traceback.format_exc()
+       messagebox1(f"erro ao conectar com banco de dados {ex}\n\n{detalhes}", manutencao)
        
        
        return sqlres 
@@ -108,7 +111,9 @@ def lertabela2(sql,codigomem,manutencao,mensagem,opcao):
             messagebox1("esse "+mensagem+" já  existe não pode incluir ",manutencao)                  
        return sqlres 
    except Error as ex:
-       messagebox1("Erro na leitura da tabela"+mensagem+"  linha 131 em rotinas "+str(ex),manutencao)
+       #messagebox1("Erro na leitura da tabela"+mensagem+"  linha 131 em rotinas "+str(ex),manutencao)
+       detalhes = traceback.format_exc()
+       messagebox1(f"erro na leitura da tabela {mensagem} {ex}\n\n{detalhes}", manutencao)
 
 
 
@@ -160,7 +165,9 @@ def pdfgerado(sqlres,arquivo):
    try: 
     cnv = canvas.Canvas(rf"C:\python_projetos\3.11.2\tk_desktop\arquivo\{arquivo}", pagesize=A4)
    except Error as ex:
-    messagebox1(str(ex)+ " linha 72",janela4)
+    #messagebox1(str(ex)+ " linha 72",janela4)
+    detalhes = traceback.format_exc()
+    messagebox1(f"erro canvas {ex}\n\n{detalhes}", janela4)     
     return
    cnv.setFont('Helvetica', 9)  
    #cnv.drawString(10,830, "teste") # canto superior A4
@@ -248,11 +255,15 @@ def gerapdf3(event):
               cursor.close
 
       except Error as ex: 
-           messagebox1("Erro ao tentar ler o registro linha 156 "+str(ex),janela4)
+           #messagebox1("Erro ao tentar ler o registro linha 156 "+str(ex),janela4)
+           detalhes = traceback.format_exc()
+           messagebox1(f"erro ao tentar ler o registro {ex}\n\n{detalhes}", janela4)
            cursor.close()
            
    except Error as ex:
-        messagebox1("Erro ao tentar ao conectar com Banco de Dados contaspagar linha 160 "+str(ex),janela4)
+        #messagebox1("Erro ao tentar ao conectar com Banco de Dados contaspagar linha 160 "+str(ex),janela4)
+        detalhes = traceback.format_exc()
+        messagebox1(f"erro ao conectar com banco de dados {ex}\n\n{detalhes}", janela4)
         cursor.close()
 
 def gerapdf2(event):
@@ -286,11 +297,15 @@ def gerapdf2(event):
               cursor.close
 
       except Error as ex: 
-           messagebox1("Erro ao tentar ler o registro linha 189 "+str(ex),janela4)
+           #messagebox1("Erro ao tentar ler o registro linha 189 "+str(ex),janela4)
+           detalhes = traceback.format_exc()
+           messagebox1(f"erro ao tentar ler registro {ex}\n\n{detalhes}", janela4)
            cursor.close()
            
    except Error as ex:
-        messagebox1("Erro ao tentar ao conectar com Banco de Dados contaspagar linha 193 "+str(ex),janela4)
+        #messagebox1("Erro ao tentar ao conectar com Banco de Dados contaspagar linha 193 "+str(ex),janela4)
+        detalhes = traceback.format_exc()
+        messagebox1(f"erro ao conectar com banco de dados {ex}\n\n{detalhes}", janela4)
         cursor.close()
 
 def gerapdf1(event):
@@ -329,11 +344,16 @@ def gerapdf1(event):
               cursor.close
            return
       except Error as ex: 
-           messagebox1("Erro ao tentar ler o registro linha 228 "+str(ex),janela4)
+           #messagebox1("Erro ao tentar ler o registro linha 228 "+str(ex),janela4)
+           detalhes = traceback.format_exc()
+           messagebox1(f"erro ao tentar ler registro {ex}\n\n{detalhes}", janela4)
            cursor.close()
            return
    except Error as ex:
-        messagebox1("Erro ao tentar ao conectar com Banco de Dados contaspagar linha 232 "+str(ex),janela4)
+        #messagebox1("Erro ao tentar ao conectar com Banco de Dados contaspagar linha 232 "+str(ex),janela4)
+        detalhes = traceback.format_exc()
+        messagebox1(f"erro ao conectar com banco de dados {ex}\n\n{detalhes}", janela4)
+
         cursor.close()
         return
 def gerapdf(event):
@@ -365,11 +385,15 @@ def gerapdf(event):
               cursor.close
               return 
       except Error as ex: 
-           messagebox1("Erro ao tentar ler o registro linha 262 "+str(ex),janela4)
+           #messagebox1("Erro ao tentar ler o registro linha 262 "+str(ex),janela4)
+           detalhes = traceback.format_exc()
+           messagebox1(f"erro ao tentar ler registro {ex}\n\n{detalhes}", janela4)
            cursor.close()
            
    except Error as ex:
-        messagebox1("Erro ao tentar ao conectar com Banco de Dados contaspagar linha 266 "+str(ex),janela4)
+        #messagebox1("Erro ao tentar ao conectar com Banco de Dados contaspagar linha 266 "+str(ex),janela4)
+        detalhes = traceback.format_exc()
+        messagebox1(f"erro ao conectar com banco de dados {ex}\n\n{detalhes}", janela4)
         cursor.close()
 
    return
@@ -548,7 +572,9 @@ def criartabela(janela3):
                                                e_mail varchar(30))''')
      cursor.close() 
    except Error as ex:
-     messagebox1(str(ex)+ " linha 439",janela3)
+     #messagebox1(str(ex)+ " linha 439",janela3)
+     detalhes = traceback.format_exc()
+     messagebox1(f"erro ao criar tabela {ex}\n\n{detalhes}", janela3)
      return 
    return 
 
@@ -561,7 +587,9 @@ def verificacodigo():
        banco = sqlite3.connect('contaspagar.db')
        cursor = banco.cursor()
    except Error as ex:
-       messagebox1("Erro na conexão com Banco de dados linha 451 "+str(ex),manutencao)
+       #messagebox1("Erro na conexão com Banco de dados linha 451 "+str(ex),manutencao)
+       detalhes = traceback.format_exc()
+       messagebox1(f"erro ao conectar com banco de dados {ex}\n\n{detalhes}", manutencao)
        limpacamposfor()
        
        return 
@@ -574,12 +602,14 @@ def verificacodigo():
           return sqlres
        else:
         
-        messagebox1("Informação: Registro já existe não pode ser inserido linha 464",manutencao)
+        messagebox1("Informação: Registro já existe não pode ser inserido ",manutencao)
         limpacamposfor()
         tela.codigo.focus()
         return sqlres 
    except Error as ex:
-       messagebox1("Erro na leitura da tabela Fornecedor linha 469 "+str(ex),manutencao)
+       #messagebox1("Erro na leitura da tabela Fornecedor linha 469 "+str(ex),manutencao)
+       detalhes = traceback.format_exc()
+       messagebox1(f"erro ao conectar com banco de dados {ex}\n\n{detalhes}", manutencao)
        limpacamposfor()
        
        return 
@@ -616,8 +646,14 @@ def consultafor():
        
        
 
+
+
        if len(sqlres) == 0:
-            messagebox1("Registro não existe linha 501",manutencao)
+            rotina, linha = funcaomensagem()  # Pega rotina e linha de onde funcao foi chamada
+            # Envia a mensagem junto com o nome da rotina e a linha capturada para a janela
+            messagebox1(f"Registro não existe\n[{rotina} - linha {linha}]", manutencao)  
+            #messagebox1("Registro não existe",manutencao)
+
 
             tela.codigo.delete(0,END)   
             tela.codigo.focus()
