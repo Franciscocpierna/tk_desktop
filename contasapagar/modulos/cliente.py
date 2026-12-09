@@ -354,9 +354,9 @@ def gerapdf1(event):
            cursor.close()
            return
    except Error as ex:
-         detalhes = traceback.format_exc()
-         messagebox1(f"Erro ao tentar ao conectar com Banco de Dados contaspagar  {ex}\n\n{detalhes}", janela4) 
-         #messagebox1("Erro ao tentar ao conectar com Banco de Dados contaspagar linha 232 "+str(ex),janela4)
+        detalhes = traceback.format_exc()
+        messagebox1(f"Erro ao tentar ao conectar com Banco de Dados contaspagar  {ex}\n\n{detalhes}", janela4) 
+        #messagebox1("Erro ao tentar ao conectar com Banco de Dados contaspagar linha 232 "+str(ex),janela4)
         cursor.close()
         return
 def gerapdf(event):
@@ -613,7 +613,9 @@ def verificacodigo():
         tela.codigo.focus()
         return sqlres 
    except Error as ex:
-       messagebox1("Erro na leitura da tabela Cliente linha 469 "+str(ex),manutencao)
+       detalhes = traceback.format_exc()
+       messagebox1(f"Erro na leitura da tabela Cliente  {ex}\n\n{detalhes}", manutencao)
+       #messagebox1("Erro na leitura da tabela Cliente linha 469 "+str(ex),manutencao)
        limpacamposfor()
        
        return 
@@ -647,7 +649,11 @@ def consultafor():
        
 
        if len(sqlres) == 0:
-            messagebox1("Registro não existe linha 501",manutencao)
+            #messagebox1("Registro não existe linha 501",manutencao)
+            rotina, linha = funcaomensagem()  # Pega rotina e linha de onde funcao foi chamada
+            #Envia a mensagem junto com o nome da rotina e a linha capturada para a janela
+            messagebox1(f"Registro não existe\n[{rotina} - linha {linha}]", manutencao)  
+            
 
             tela.codigo.delete(0,END)   
             tela.codigo.focus()
@@ -665,13 +671,17 @@ def consultafor():
             cursor.close()  
             return sqlres 
       except Error as ex: 
-         messagebox1("Erro ao tentar ler o registro linha 519 "+str(ex),manutencao)
+         #messagebox1("Erro ao tentar ler o registro linha 519 "+str(ex),manutencao)
+         detalhes = traceback.format_exc()
+         messagebox1(f"erro ao ler o registro {ex}\n\n{detalhes}", manutencao)
          limpacamposfor()
          cursor.close()
          return sqlres
          
    except Error as ex:
-      messagebox1("Erro ao tentar ao conectar com Banco de Dados contaspagar linha 525 "+str(ex),manutencao)
+      #messagebox1("Erro ao tentar ao conectar com Banco de Dados contaspagar linha 525 "+str(ex),manutencao)
+      detalhes = traceback.format_exc()
+      messagebox1(f"erro ao criar tabela cliente {ex}\n\n{detalhes}", manutencao)
       limpacamposfor()
       cursor.close()  
       return sqlres   
@@ -815,7 +825,9 @@ def incluircli():
            messagebox1("Registro não foi gravado",manutencao)
 
    except Error as ex:
-       messagebox1("erro ao conectar com banco de dados linha 653 "+ str(ex),manutencao)
+       #messagebox1("erro ao conectar com banco de dados linha 653 "+ str(ex),manutencao)
+       detalhes = traceback.format_exc()
+       messagebox1(f"erro ao conectar com banco de dados {ex}\n\n{detalhes}", manutencao)
        limpacamposfor()   
        tela.codigo.focus()
        return
@@ -1007,7 +1019,9 @@ def alteracaofor():
           cursor = banco.cursor()
           
       except Error as ex:
-       messagebox1("erro ao conectar com banco de dados linha 817 "+ str(ex),manutencao)
+       #messagebox1("erro ao conectar com banco de dados linha 817 "+ str(ex),manutencao)
+       detalhes = traceback.format_exc()
+       messagebox1(f"erro ao conectar com banco de dados {ex}\n\n{detalhes}", manutencao)
        limpacamposfor()   
        tela.codigo.focus()
        return
@@ -1049,7 +1063,9 @@ def alteracaofor():
            limpacamposfor()   
            tela.codigo.focus()
       except Error as ex:
-            messagebox1("erro ao regravar tabela Cliente linha 842"+ str(ex),manutencao)       
+            #messagebox1("erro ao regravar tabela Cliente linha 842"+ str(ex),manutencao) 
+            detalhes = traceback.format_exc()
+            messagebox1(f"erro ao regravar tabela cliente {ex}\n\n{detalhes}", manutencao)      
             limpacamposfor() 
             return
     else:
@@ -1105,10 +1121,14 @@ def exclusaofor():
            limpacamposfor()   
            tela.codigo.focus()
         except Error as ex:
-            messagebox1("erro ao Excluir tabela Cliente linha 891"+ str(ex),manutencao)       
+            #messagebox1("erro ao Excluir tabela Cliente linha 891"+ str(ex),manutencao) 
+            detalhes = traceback.format_exc()
+            messagebox1(f"erro ao excluir na tabela cliente {ex}\n\n{detalhes}", manutencao)      
             limpacamposfor() 
        except Error as ex:
-           messagebox1("erro ao conectar com banco de dados linha 894 "+ str(ex),manutencao)
+           detalhes = traceback.format_exc()
+           messagebox1(f"erro ao conectar com banco de dados {ex}\n\n{detalhes}", manutencao)
+           #messagebox1("erro ao conectar com banco de dados linha 894 "+ str(ex),manutencao)
            limpacamposfor()   
            tela.codigo.focus()
            return
@@ -1198,11 +1218,15 @@ def consulta_nome(janela3):
                tv.insert("","end",value=(c,n,e,t,ti,cp,cn,ce,ema)) 
                
       except Error as ex: 
-           messagebox1("Erro ao tentar ler o registro linha 977 "+str(ex),janela4)
+           #messagebox1("Erro ao tentar ler o registro linha 977 "+str(ex),janela4)
+           detalhes = traceback.format_exc()
+           messagebox1(f"erro ao ler registro {ex}\n\n{detalhes}", janela4)
            cursor.close()
            
    except Error as ex:
-        messagebox1("Erro ao tentar ao conectar com Banco de Dados contaspagar linha 981 "+str(ex),janela4)
+        detalhes = traceback.format_exc()
+        messagebox1(f"erro ao conectar com banco de dadods {ex}\n\n{detalhes}", janela4)
+        #messagebox1("Erro ao tentar ao conectar com Banco de Dados contaspagar linha 981 "+str(ex),janela4)
         cursor.close() 
         
  
@@ -1272,7 +1296,9 @@ def cosulta_cpf(janela3):
            cursor.close()
            return
    except Error as ex:
-        messagebox1("Erro ao tentar ao conectar com Banco de Dados contaspagar linha 1051 "+str(ex),janela4)
+        detalhes = traceback.format_exc()
+        messagebox1(f"erro ao conectar com Banco de dados {ex}\n\n{detalhes}", janela4)
+        #messagebox1("Erro ao tentar ao conectar com Banco de Dados contaspagar linha 1051 "+str(ex),janela4)
         cursor.close() 
         return
 
@@ -1338,11 +1364,15 @@ def cosulta_cnpj(janela3):
                tv.insert("","end",value=(c,n,e,t,ti,cp,cn,ce,ema)) 
                
       except Error as ex: 
-           messagebox1("Erro ao tentar ler o registro linha 1117 "+str(ex),janela4)
+           detalhes = traceback.format_exc()
+           messagebox1(f"erro ao ler registro {ex}\n\n{detalhes}", janela4)
+           #messagebox1("Erro ao tentar ler o registro linha 1117 "+str(ex),janela4)
            cursor.close()
            
    except Error as ex:
-        messagebox1("Erro ao tentar ao conectar com Banco de Dados contaspagar linha 1121 "+str(ex),janela4)
+        #messagebox1("Erro ao tentar ao conectar com Banco de Dados contaspagar linha 1121 "+str(ex),janela4)
+        detalhes = traceback.format_exc()
+        messagebox1(f"erro ao conectar com banco de dados {ex}\n\n{detalhes}", janela4)
         cursor.close() 
         
 
@@ -1373,11 +1403,15 @@ def consultacodigoopcao(event):
                tv.insert("","end",value=(c,n,e,t,ti,cp,cn,ce,ema)) 
                
       except Error as ex: 
-           messagebox1("Erro ao tentar ler o registro linha 1150 "+str(ex),janela4)
+           detalhes = traceback.format_exc()
+           messagebox1(f"erro ao ler registro {ex}\n\n{detalhes}", janela4)
+           #messagebox1("Erro ao tentar ler o registro linha 1150 "+str(ex),janela4)
            cursor.close()
            
    except Error as ex:
-        messagebox1("Erro ao tentar ao conectar com Banco de Dados contaspagar linha 1154 "+str(ex),janela4)
+        detalhes = traceback.format_exc()
+        messagebox1(f"erro ao conectar com banco de dados {ex}\n\n{detalhes}", janela4)
+        #messagebox1("Erro ao tentar ao conectar com Banco de Dados contaspagar linha 1154 "+str(ex),janela4)
         cursor.close() 
        
 
@@ -1470,7 +1504,9 @@ def tecla_obtida(event):
                return
                
     except Error as ex:
-          messagebox1("Erro ao tentar ao conectar com Banco de Dados contaspagar linha 1245 "+str(ex),janela4)
+          detalhes = traceback.format_exc()
+          messagebox1(f"erro ao conectar com o banco de dados {ex}\n\n{detalhes}", janela4)
+          #messagebox1("Erro ao tentar ao conectar com Banco de Dados contaspagar linha 1245 "+str(ex),janela4)
           cursor.close()
           return 
      
