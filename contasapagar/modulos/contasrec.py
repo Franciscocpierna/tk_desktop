@@ -17,6 +17,7 @@ from datetime import date,datetime
 import shutil
 from classes import AcceleratedTreeview
 from grafico import *
+import traceback
 
 
 largura=1200
