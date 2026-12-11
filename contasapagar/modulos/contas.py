@@ -348,7 +348,9 @@ def gerapdp(event):
               cursor.close
 
       except Error as ex: 
-           messagebox1("Erro ao tentar ler o registro linha 240 "+str(ex),janela4)
+           detalhes = traceback.format_exc()
+           messagebox1(f"erro ao ler registro {ex}\n\n{detalhes}", janela4) 
+           #messagebox1("Erro ao tentar ler o registro linha 240 "+str(ex),janela4)
            cursor.close()
            
    except Error as ex:
@@ -1029,7 +1031,10 @@ def vertipo(event):
    sql=  f"SELECT nome FROM tipo WHERE codigo = '{tipomem}'"  
    sqlres=lertabela(sql,tipomem,manutencao,mensagem)
    if len(sqlres)==0:
-       messagebox.showinfo("","tipo não existe")
+       rotina, linha = funcaomensagem()  # Pega rotina e linha de onde funcao foi chamada
+        # Envia a mensagem junto com o nome da rotina e a linha capturada para a janela
+       messagebox1(f"tipo  não existe\n[{rotina} - linha {linha}]", manutencao)  
+       #messagebox.showinfo("","tipo não existe")
        tela.tipo.delete(0,END)
        tela.tipo.focus()
        return
@@ -1079,7 +1084,10 @@ def verfornec(event):
    
    sqlres=lertabela(sql,codigomem,manutencao,mensagem,opcao)
    if len(sqlres)==0:
-         messagebox1("codigo não existe em fornecedor",manutencao)
+         #messagebox1("codigo não existe em fornecedor",manutencao)
+         rotina, linha = funcaomensagem()  # Pega rotina e linha de onde funcao foi chamada
+         # Envia a mensagem junto com o nome da rotina e a linha capturada para a janela
+         messagebox1(f"codigo não existe em Fornecedor \n[{rotina} - linha {linha}]", manutencao)  
          limpacamposcontas()
          tela.codigo.focus()
          return
@@ -1099,7 +1107,10 @@ def verproduto(event):
    manutencao=variaveis.getmanutencao()
    opcao=variaveis.getopcao() 
    if len(tela.produto.get())!=5:
-        messagebox1("produto tem que ter tamanho 5",manutencao)
+        #messagebox1("produto tem que ter tamanho 5",manutencao)
+        rotina, linha = funcaomensagem()  # Pega rotina e linha de onde funcao foi chamada
+        # Envia a mensagem junto com o nome da rotina e a linha capturada para a janela
+        messagebox1(f"produto tem que ter tamanho 5 \n[{rotina} - linha {linha}]", manutencao)  
       
         tela.produto.focus()
         return
@@ -1113,7 +1124,10 @@ def verproduto(event):
    
    sqlres=lertabela(sql,produtomem,manutencao,mensagem,opcao)
    if len(sqlres)==0:
-         messagebox.showinfo("","produto não existe em Produto")
+         #messagebox.showinfo("","produto não existe em Produto")
+         rotina, linha = funcaomensagem()  # Pega rotina e linha de onde funcao foi chamada
+         # Envia a mensagem junto com o nome da rotina e a linha capturada para a janela
+         messagebox1(f"produto não existe na tabela Produto \n[{rotina} - linha {linha}]", manutencao)  
          #limpacamposcontas()
          tela.produto.delete(0,END)
          tela.descproduto.delete(0,END)
@@ -2382,7 +2396,10 @@ def consultacompraopcao(event):
     
          
         if len(sqlres) == 0:
-            messagebox1("Não tem dados a mostrar na consulta",janela4)
+            rotina, linha = funcaomensagem()  # Pega rotina e linha de onde funcao foi chamada
+            # Envia a mensagem junto com o nome da rotina e a linha capturada para a janela
+            messagebox1(f"Registro não existe\n[{rotina} - linha {linha}]", janela4)  
+            #messagebox1("Não tem dados a mostrar na consulta",janela4)
             cursor.close()
         else:
             for (c,n,co,ve,de,pg,tp,dt,vp,des,ju,doc,par,cs1,pr,dp) in sqlres:
@@ -2395,7 +2412,9 @@ def consultacompraopcao(event):
                tv.insert("","end",value=(c,n,co,ve,de,pg,tp,dt,vp,des,ju,doc,par,cs1,pr,dp)) 
                
       except Error as ex: 
-           messagebox1("Erro ao tentar ler o registro linha 1505 "+str(ex),janela4)
+           #messagebox1("Erro ao tentar ler o registro linha 1505 "+str(ex),janela4)
+           detalhes = traceback.format_exc()
+           messagebox1(f"erro ao ler registro {ex}\n\n{detalhes}", janela4) 
            cursor.close()
            
    except Error as ex:
