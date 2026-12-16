@@ -78,7 +78,9 @@ def salvar_bco():
             shutil.copy2(arquivo_origem, caminho_destino)
             messagebox.showinfo("Sucesso", f"Backup realizado com sucesso em:\n{caminho_destino}")
         except Exception as e:
-            messagebox.showerror("Erro", f"Erro ao realizar backup: {e}")
+            detalhes = traceback.format_exc()
+            messagebox1(f"erro ao realizar backup  {ex}\n\n{detalhes}", janela3)
+            #messagebox.showerror("Erro", f"Erro ao realizar backup: {e}")
 
 
 

@@ -106,7 +106,9 @@ def pdfgeracaixa(sqlres,sqlres1,arquivo):
    try: 
     cnv = canvas.Canvas(rf"C:\python_projetos\3.11.2\tk_desktop\arquivo\{arquivo}", pagesize=A4)
    except Error as ex:
-    messagebox1(str(ex)+ " linha 94",janela4)
+    #messagebox1(str(ex)+ " linha 94",janela4)
+    detalhes = traceback.format_exc()
+    messagebox1(f"erro  {ex}\n\n{detalhes}", janela4)
     return
    cnv.setFont('Helvetica', 9)  
    #cnv.drawString(10,830, "teste") # canto superior A4
