@@ -16,7 +16,7 @@ import os
 import datetime 
 import shutil
 import traceback
-import inspect
+#import inspect
 
 # para acertar as linhas que aparecem número onde ocorreu o erro exe linha 145 pois ela pode mudar
 #  use as linhas abaixo e sempre importe import traceback

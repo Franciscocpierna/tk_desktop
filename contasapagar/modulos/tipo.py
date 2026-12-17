@@ -16,6 +16,7 @@ import os
 import datetime 
 import shutil
 from fornecedor import verifacacod
+import traceback
 
 largura=1200
 altura=650
