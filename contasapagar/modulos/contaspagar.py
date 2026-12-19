@@ -8,8 +8,9 @@ from classes import *
 import keyboard
 from cliente import cliente_menu
 from contasrec import contasrec_menu 
-from rotinas import salvar_bco
-
+#from rotinas import salvar_bco
+#from rotinas import desativar_x
+from rotinas import *
 #from contas import *
 #from tipo import *
 
@@ -42,7 +43,7 @@ janela1.focus_force() #forçar foco
 janela1.grab_set()    # impede que click na janela principal sem fechar janela atual
 #janela1.configure(background='red')
 #janela1.overrideredirect(True)  
-
+janela1.protocol("WM_DELETE_WINDOW", desativar_x)
 
 
 

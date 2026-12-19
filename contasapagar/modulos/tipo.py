@@ -826,7 +826,7 @@ def tipo_menu(janela1):
 #janela1.overrideredirect(True)  
 
 #adicionando menu
-
+ janela3.protocol("WM_DELETE_WINDOW", desativar_x)
  menujan2 = Menu(janela3)
  filemenu= Menu(menujan2, tearoff=0,)
 

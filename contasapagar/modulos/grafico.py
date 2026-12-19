@@ -6,7 +6,7 @@ import matplotlib.pyplot as plt
 import tkinter as tk
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 import matplotlib
-
+from rotinas import *
 
 #matplotlib.use('Agg')
 #O papel do Agg: O backend Agg foi feito exclusivamente para "rodar por trás dos panos" em servidores 
@@ -257,8 +257,8 @@ def inserir_grafico_no_tkinter1(frame_destino, combo_tipo,combo_incvenc, meu_che
 
 
     
-def desativar_x():
-    pass
+#def desativar_x():
+#    pass
 
 
 

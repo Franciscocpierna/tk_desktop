@@ -1617,8 +1617,8 @@ def fornecedor_menu(janela1):
  janela3.grab_set()    # impede que click na janela principal sem fechar janela atiual
 #janela1.configure(background='red')
 #janela1.overrideredirect(True)  
-
-#adicionando menu
+ janela3.protocol("WM_DELETE_WINDOW", desativar_x)
+ #adicionando menu
 
  menujan2 = Menu(janela3)
  filemenu= Menu(menujan2, tearoff=0,)

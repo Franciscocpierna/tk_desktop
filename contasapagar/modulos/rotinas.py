@@ -192,7 +192,9 @@ def lertabela(sql,codigomem,manutencao,mensagem,opcao=0):
        messagebox1(f"Erro na leitura da tabela {mensagem}\n{ex}\n\n{detalhes}", manutencao)
        return sqlres
        
-      
+
+def desativar_x():
+    pass     
 
 def lertabela1(sql,codigomem,documentomem,tparcelamem,manutencao,mensagem,opcao=0):
    sqlres=""
