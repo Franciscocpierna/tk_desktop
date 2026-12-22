@@ -62,7 +62,7 @@ def vercli1(event):
        return
    else:
        if opcao ==1:
-         limpacamposfor()
+         limpacamposcli()
          return
        else:
          for (cod,nom,ende,tel,tip,cpf,cnp,cep,ema) in sqlres: 
@@ -107,7 +107,7 @@ def lertabela2(sql,codigomem,manutencao,mensagem,opcao):
        if len(sqlres) == 0: 
          if opcao!=1:
           messagebox1("esse "+mensagem+" não existe",manutencao)
-          limpacamposfor()
+          limpacamposcli()
           tela.codigo.focus()  
           return  sqlres
        else:  
@@ -429,6 +429,7 @@ def rel_nome(janela3):
    janela4.focus_force() #forçar foco
    janela4.grab_set()    # impede que click na janela principal sem fechar essa
    #'1500x1500' 
+   janela4.protocol("WM_DELETE_WINDOW", desativar_x)
    centro=centralizacao(janela4,600, 500, posx, posy)
    janela4.geometry("%dx%d+%d+%d" % (centro.largura1, centro.altura1, centro.posx, centro.posy))
    label = Label(janela4,text="Relatório por Nomes geração em PDF ",font = ("Arial Bold", 12))
@@ -465,6 +466,7 @@ def rel_cpfcnpj(janela3):
    janela4.focus_force() #forçar foco
    janela4.grab_set()    # impede que click na janela principal sem
    #'1500x1500' 
+   janela4.protocol("WM_DELETE_WINDOW", desativar_x)
    centro=centralizacao(janela4,600, 500, posx, posy)
    janela4.geometry("%dx%d+%d+%d" % (centro.largura1, centro.altura1, centro.posx, centro.posy))
    label = Label(janela4,text="Relatório por Cpf/Cnpj geração em PDF ",font = ("Arial Bold", 12))
@@ -500,6 +502,7 @@ def rel_nomep(janela3):
    janela4.focus_force() #forçar foco
    janela4.grab_set()    # impede que click na janela principal sem
    #'1500x1500' 
+   janela4.protocol("WM_DELETE_WINDOW", desativar_x)
    centro=centralizacao(janela4,600, 500, posx, posy)
    janela4.geometry("%dx%d+%d+%d" % (centro.largura1, centro.altura1, centro.posx, centro.posy))
    label = Label(janela4,text="Relatório por por parte do Nome geração em PDF ",font = ("Arial Bold", 12))
@@ -535,6 +538,7 @@ def rel_codigo(janela3):
    janela4.focus_force() #forçar foco
    janela4.grab_set()    # impede que click na janela principal sem
    #'1500x1500' 
+   janela4.protocol("WM_DELETE_WINDOW", desativar_x)
    centro=centralizacao(janela4,600, 500, posx, posy)
    janela4.geometry("%dx%d+%d+%d" % (centro.largura1, centro.altura1, centro.posx, centro.posy))
    label = Label(janela4,text="Relatório por Código geração em PDF ",font = ("Arial Bold", 12))
@@ -585,7 +589,7 @@ def criartabela(janela3):
 def verificacodigo():
    manutencao=variaveis.getmanutencao()
    
-   codigomem=tela.codigo.get().upper
+   codigomem=tela.codigo.get().upper()
    try:
        banco = sqlite3.connect('contaspagar.db')
        cursor = banco.cursor()
@@ -593,7 +597,7 @@ def verificacodigo():
        detalhes = traceback.format_exc()
        messagebox1(f"Erro na conexão com Banco de dados   {ex}\n\n{detalhes}", manutencao)
        #messagebox1("Erro na conexão com Banco de dados linha 451 "+str(ex),manutencao)
-       limpacamposfor()
+       limpacamposcli()
        
        return 
    
@@ -609,18 +613,18 @@ def verificacodigo():
         #Envia a mensagem junto com o nome da rotina e a linha capturada para a janela
         messagebox1(f"Registro não existe\n[{rotina} - linha {linha}]", manutencao)  
         #messagebox1("Informação: Registro já existe não pode ser inserido linha 464",manutencao)
-        limpacamposfor()
+        limpacamposcli()
         tela.codigo.focus()
         return sqlres 
    except Error as ex:
        detalhes = traceback.format_exc()
        messagebox1(f"Erro na leitura da tabela Cliente  {ex}\n\n{detalhes}", manutencao)
        #messagebox1("Erro na leitura da tabela Cliente linha 469 "+str(ex),manutencao)
-       limpacamposfor()
+       limpacamposcli()
        
        return 
 
-def consultafor():
+def consultacli():
    
    sqlres=""
    tela.nome.delete(0,END) 
@@ -674,7 +678,7 @@ def consultafor():
          #messagebox1("Erro ao tentar ler o registro linha 519 "+str(ex),manutencao)
          detalhes = traceback.format_exc()
          messagebox1(f"erro ao ler o registro {ex}\n\n{detalhes}", manutencao)
-         limpacamposfor()
+         limpacamposcli()
          cursor.close()
          return sqlres
          
@@ -682,7 +686,7 @@ def consultafor():
       #messagebox1("Erro ao tentar ao conectar com Banco de Dados contaspagar linha 525 "+str(ex),manutencao)
       detalhes = traceback.format_exc()
       messagebox1(f"erro ao criar tabela cliente {ex}\n\n{detalhes}", manutencao)
-      limpacamposfor()
+      limpacamposcli()
       cursor.close()  
       return sqlres   
                        
@@ -697,7 +701,7 @@ def tab_order():
   for w in widgets:
      w.lift()
 
-def limpacamposfor():
+def limpacamposcli():
   tela.codigo.delete(0,END)
   tela.nome.delete(0,END) 
   tela.endereco.delete(0,END) 
@@ -816,11 +820,11 @@ def incluircli():
            banco.commit()
            cursor.close()
            messagebox1("registro Incluido com sucesso",manutencao)     
-           limpacamposfor()   
+           limpacamposcli()   
            tela.codigo.focus()
           except Error as ex:
             messagebox1("erro ao gravar tabela Cliente linha 647 "+ str(ex),manutencao)       
-            limpacamposfor()
+            limpacamposcli()
         else:
            messagebox1("Registro não foi gravado",manutencao)
 
@@ -828,7 +832,7 @@ def incluircli():
        #messagebox1("erro ao conectar com banco de dados linha 653 "+ str(ex),manutencao)
        detalhes = traceback.format_exc()
        messagebox1(f"erro ao conectar com banco de dados {ex}\n\n{detalhes}", manutencao)
-       limpacamposfor()   
+       limpacamposcli()   
        tela.codigo.focus()
        return
    
@@ -846,6 +850,9 @@ def incluircli_click(janela1):
     manutencao=variaveis.getmanutencao()   
     # manutencao = Toplevel() # janela de nível superior
     tela = montatela(manutencao,janela1,opcao,posx,posy,largura, altura,opcao1)
+    manutencao.protocol("WM_DELETE_WINDOW", desativar_x)
+    
+ 
     #################################
     #2. Criamos um Frame para o grupo "frame_botao" e o colocamos na coluna 0 da tela 
     frame_botao = Frame(manutencao)
@@ -866,7 +873,9 @@ def incluircli_click(janela1):
     tab_order()
     tela.codigo.focus()
     tela.codigo.bind("<KeyRelease>", vercli1)
-    keyboard.on_press_key("esc", lambda _: manutencao.destroy()) 
+    #keyboard.on_press_key("esc", lambda _: manutencao.destroy())
+    manutencao.bind("<Escape>", lambda event: manutencao.destroy())
+     
              
     
     
@@ -890,9 +899,10 @@ def cosultacli_click(janela1):
      tela = montatela(manutencao,janela1,opcao,posx,posy,largura, altura,opcao1)
      tela.codigo.focus()
      tela.codigo.bind("<KeyRelease>", vercli1)
-     keyboard.on_press_key("esc", lambda _: manutencao.destroy()) 
+     #keyboard.on_press_key("esc", lambda _: manutencao.destroy()) 
+     manutencao.bind("<Escape>", lambda event: manutencao.destroy())
       
-def alteracaofor():
+def alteracaocli():
     manutencao=variaveis.getmanutencao()
     if len(tela.codigo.get())!=5:
         messagebox1("codigo tamanho 5",manutencao)
@@ -907,9 +917,9 @@ def alteracaofor():
     cnpjmem=tela.cnpj.get()
     cepmem=tela.cep.get()
     e_mailmem = tela.e_mail.get()
-    sqlres= consultafor()
+    sqlres= consultacli()
     if len(sqlres)==0:
-      limpacamposfor()
+      limpacamposcli()
       tela.codigo.focus()
       return
     if nomemem == "":
@@ -1022,7 +1032,7 @@ def alteracaofor():
        #messagebox1("erro ao conectar com banco de dados linha 817 "+ str(ex),manutencao)
        detalhes = traceback.format_exc()
        messagebox1(f"erro ao conectar com banco de dados {ex}\n\n{detalhes}", manutencao)
-       limpacamposfor()   
+       limpacamposcli()   
        tela.codigo.focus()
        return
           
@@ -1060,13 +1070,13 @@ def alteracaofor():
            banco.commit()
            cursor.close()     
            messagebox1("registro Alterado com sucesso",manutencao)
-           limpacamposfor()   
+           limpacamposcli()   
            tela.codigo.focus()
       except Error as ex:
             #messagebox1("erro ao regravar tabela Cliente linha 842"+ str(ex),manutencao) 
             detalhes = traceback.format_exc()
             messagebox1(f"erro ao regravar tabela cliente {ex}\n\n{detalhes}", manutencao)      
-            limpacamposfor() 
+            limpacamposcli() 
             return
     else:
             messagebox1("Registro não foi Alterado",manutencao)
@@ -1087,7 +1097,7 @@ def alteracaocli_click(janela1):
 
      #manutencao = Toplevel() # janela de nível superior
      tela = montatela(manutencao,janela1,opcao,posx,posy,largura, altura,opcao1)
-     botao1=Button(manutencao, text='Alterar',command=alteracaofor)
+     botao1=Button(manutencao, text='Alterar',command=alteracaocli)
      botao1.grid(row=10, column=1,padx=0,pady=50,sticky=W)
      tab_order()
      tela.codigo.focus()
@@ -1099,11 +1109,11 @@ def alteracaocli_click(janela1):
      
       
      
-def exclusaofor():
+def exclusaocli():
     codigomem=tela.codigo.get()
-    sqlres= consultafor()
+    sqlres= consultacli()
     if len(sqlres)==0:
-      limpacamposfor()
+      limpacamposcli()
       tela.codigo.focus()
       return
     manutencao=variaveis.getmanutencao()
@@ -1118,18 +1128,18 @@ def exclusaofor():
            banco.commit()
            cursor.close()     
            messagebox1("Registro Excluido com sucesso",manutencao)
-           limpacamposfor()   
+           limpacamposcli()   
            tela.codigo.focus()
         except Error as ex:
             #messagebox1("erro ao Excluir tabela Cliente linha 891"+ str(ex),manutencao) 
             detalhes = traceback.format_exc()
             messagebox1(f"erro ao excluir na tabela cliente {ex}\n\n{detalhes}", manutencao)      
-            limpacamposfor() 
+            limpacamposcli() 
        except Error as ex:
            detalhes = traceback.format_exc()
            messagebox1(f"erro ao conectar com banco de dados {ex}\n\n{detalhes}", manutencao)
            #messagebox1("erro ao conectar com banco de dados linha 894 "+ str(ex),manutencao)
-           limpacamposfor()   
+           limpacamposcli()   
            tela.codigo.focus()
            return
     else:
@@ -1150,7 +1160,7 @@ def excluircli_click(janela1):
 
      #manutencao = Toplevel() # janela de nível superior
      tela = montatela(manutencao,janela1,opcao,posx,posy,largura, altura,opcao1)
-     botao1=Button(manutencao, text='Excluir',command=exclusaofor)
+     botao1=Button(manutencao, text='Excluir',command=exclusaocli)
      botao1.grid(row=10, column=0,padx=0,pady=50,sticky=W)
      tela.codigo.bind("<KeyRelease>", vercli1)
      keyboard.on_press_key("esc", lambda _: manutencao.destroy())
@@ -1163,7 +1173,8 @@ def consulta_nome(janela3):
    janela4.transient(janela3) # de onde vem a janela
    janela4.focus_force() #forçar foco
    janela4.grab_set()    # impede que click na janela principal sem
-   #'1500x1500' 
+   #'1500x1500'
+   janela4.protocol("WM_DELETE_WINDOW", desativar_x) 
    centro=centralizacao(janela4,1330, 650, posx, posy)
    janela4.geometry("%dx%d+%d+%d" % (centro.largura1, centro.altura1, centro.posx, centro.posy))
    keyboard.on_press_key("esc", lambda _: janela4.destroy())
@@ -1238,6 +1249,7 @@ def cosulta_cpf(janela3):
    janela4.focus_force() #forçar foco
    janela4.grab_set()    # impede que click na janela principal sem
    #'1500x1500' 
+   janela4.protocol("WM_DELETE_WINDOW", desativar_x)
    centro=centralizacao(janela4,1330, 650, posx, posy)
    janela4.geometry("%dx%d+%d+%d" % (centro.largura1, centro.altura1, centro.posx, centro.posy))
    keyboard.on_press_key("esc", lambda _: janela4.destroy())
@@ -1310,6 +1322,7 @@ def cosulta_cnpj(janela3):
    janela4.focus_force() #forçar foco
    janela4.grab_set()    # impede que click na janela principal sem
    #'1500x1500' 
+   janela4.protocol("WM_DELETE_WINDOW", desativar_x)
    centro=centralizacao(janela4,1330, 650, posx, posy)
    janela4.geometry("%dx%d+%d+%d" % (centro.largura1, centro.altura1, centro.posx, centro.posy))
    keyboard.on_press_key("esc", lambda _: janela4.destroy())
@@ -1427,7 +1440,8 @@ def consulta_codigo(janela3):
    janela4.transient(janela3) # de onde vem a janela
    janela4.focus_force() #forçar foco
    janela4.grab_set()    # impede que click na janela principal sem
-   #'1500x1500' 
+   #'1500x1500'
+   janela4.protocol("WM_DELETE_WINDOW", desativar_x) 
    centro=centralizacao(janela4,1330, 650, posx, posy)
    janela4.geometry("%dx%d+%d+%d" % (centro.largura1, centro.altura1, centro.posx, centro.posy))
    keyboard.on_press_key("esc", lambda _: janela4.destroy())
@@ -1523,7 +1537,8 @@ def consulta_porcao(janela3):
    janela4.transient(janela3) # de onde vem a janela
    janela4.focus_force() #forçar foco
    janela4.grab_set()    # impede que click na janela principal sem
-   #'1500x1500' 
+   #'1500x1500'
+   janela4.protocol("WM_DELETE_WINDOW", desativar_x) 
    centro=centralizacao(janela4,1330, 650, posx, posy)
    janela4.geometry("%dx%d+%d+%d" % (centro.largura1, centro.altura1, centro.posx, centro.posy))
    keyboard.on_press_key("esc", lambda _: janela4.destroy())

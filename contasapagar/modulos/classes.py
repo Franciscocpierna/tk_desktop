@@ -85,32 +85,32 @@ class montatela():
              manutencao1.title("Inclusão-Produto- Esc para sair")
              Label(manutencao1, text= 'Produto - Inclusão',font=('Arial', 20) ,fg="black",).grid(column=2,row=0,padx= 90, pady=30)    
          elif self.opcao==1 and self.opcao1 == 5:
-              manutencao1.title("Inclusão-Cliente")
+              manutencao1.title("Inclusão-Cliente - Esc para sair")
               Label(manutencao1, text= 'Cliente - Inclusão',font=('Arial', 20) ,fg="black",).grid(column=2,row=0,padx= 90, pady=30)
          elif self.opcao==1 and self.opcao1 == 6:
-              manutencao1.title("Inclusão - Receber")
+              manutencao1.title("Inclusão - Receber - Esc para sair")
               Label(manutencao1, text= 'Receber - Inclusão',font=('Arial', 20) ,fg="black",).grid(column=2,row=0,padx= 15, pady=15)     
            #fim manutenção inclusão
            # 
            # 
           #manutenção Consulta
          elif self.opcao == 2 and self.opcao1 == 1: 
-             manutencao1.title("Consulta-Fornecedor- Esc para sair")
+             manutencao1.title("Consulta-Fornecedor - Esc para sair")
              Label(manutencao1, text= 'Fornecedor - Consulta',font=('Arial', 20) ,fg="black").grid(column=2,row=0,padx= 90, pady=30,sticky=W)
          elif self.opcao == 2 and self.opcao1 == 2: 
-             manutencao1.title("Consulta-Contas")
+             manutencao1.title("Consulta-Contas - Esc para sair")
              Label(manutencao1, text= 'Contas - Consulta',font=('Arial', 20) ,fg="black",).grid(column=2,row=0,padx= 15, pady=15)
          elif self.opcao == 2 and self.opcao1 == 3: 
-             manutencao1.title("Consulta-Tipo")
+             manutencao1.title("Consulta-Tipo - Esc para sair")
              Label(manutencao1, text= 'Tipo - Consulta',font=('Arial', 20) ,fg="black",).grid(column=2,row=0,padx= 90, pady=30)       
          elif self.opcao==2 and self.opcao1 == 4: 
-             manutencao1.title("Consulta-Produto")
+             manutencao1.title("Consulta-Produto - Esc para sair")
              Label(manutencao1, text= 'Produto - Consulta',font=('Arial', 20) ,fg="black",).grid(column=2,row=0,padx= 90, pady=30)     
          elif self.opcao==2 and self.opcao1 == 5: 
-             manutencao1.title("Consulta-Cliente")
+             manutencao1.title("Consulta-Cliente - Esc para sair")
              Label(manutencao1, text= 'Cliente - Consulta',font=('Arial', 20) ,fg="black",).grid(column=2,row=0,padx= 90, pady=30) 
          elif self.opcao==2 and self.opcao1 == 6:
-              manutencao1.title("Consulta - Receber")
+              manutencao1.title("Consulta - Receber - Esc para sair")
               Label(manutencao1, text= 'Receber - Consulta',font=('Arial', 20) ,fg="black",).grid(column=2,row=0,padx= 15, pady=15)    
           # fim manutençao consulta
 
@@ -126,13 +126,13 @@ class montatela():
               manutencao1.title("Ateração-Tipo- Esc para sair")    
               Label(manutencao1, text= 'Tipo - Alteração',font=('Arial', 20) ,fg="black",).grid(column=2,row=0,padx= 90, pady=30) 
          elif self.opcao==3 and self.opcao1 == 4: 
-             manutencao1.title("Alteração-Produto")
+             manutencao1.title("Alteração-Produto Esc para sair" )
              Label(manutencao1, text= 'Produto - Alteração',font=('Arial', 20) ,fg="black",).grid(column=2,row=0,padx= 90, pady=30)             
          elif self.opcao==3 and self.opcao1 == 5: 
-             manutencao1.title("Alteração-Cliente")
+             manutencao1.title("Alteração-Cliente - Esc para sair")
              Label(manutencao1, text= 'Cliente - Alteração',font=('Arial', 20) ,fg="black",).grid(column=2,row=0,padx= 90, pady=30)             
          elif self.opcao==3 and self.opcao1 == 6:
-              manutencao1.title("Alteração - Receber")
+              manutencao1.title("Alteração - Receber - Esc para sair")
               Label(manutencao1, text= 'Receber - Alteração',font=('Arial', 20) ,fg="black",).grid(column=2,row=0,padx= 15, pady=15)   
            #fim manutenção Alteração
            
@@ -148,14 +148,14 @@ class montatela():
               manutencao1.title("Exclusão-Tipo- Esc para sair")
               Label(manutencao1, text= 'Tipo - Exclusão',font=('Arial', 20) ,fg="black",).grid(column=2,row=0,padx= 90, pady=30)     
          elif self.opcao==4 and self.opcao1 == 4: 
-             manutencao1.title("Exclusão-Produto")
+             manutencao1.title("Exclusão-Produto - Esc para sair")
              Label(manutencao1, text= 'Produto - Exclusão',font=('Arial', 20) ,fg="black",).grid(column=2,row=0,padx= 90, pady=30)
          elif self.opcao==4 and self.opcao1 == 5: 
-             manutencao1.title("Exclusão-Cliente")
+             manutencao1.title("Exclusão-Cliente - Esc para sair")
              Label(manutencao1, text= 'Cliente - Exclusão',font=('Arial', 20) ,fg="black",).grid(column=2,row=0,padx= 90, pady=30)      
 
          elif self.opcao==4 and self.opcao1 == 6:
-              manutencao1.title("Exclusão - Receber")
+              manutencao1.title("Exclusão - Receber Esc para sair")
               Label(manutencao1, text= 'Receber - Exclusão',font=('Arial', 20) ,fg="black",).grid(column=2,row=0,padx= 15, pady=15)
              #fim manutenção exclusão
              # 
