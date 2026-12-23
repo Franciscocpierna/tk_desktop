@@ -445,8 +445,8 @@ def rel_nome(janela3):
    #keyboard.on_press_key("f3", lambda _: gerapdf())
    
    janela4.bind("<F3>", gerapdf)
-
-   keyboard.on_press_key("esc", lambda _: janela4.destroy())
+   janela4.bind("<Escape>", lambda event: janela4.destroy())
+   #keyboard.on_press_key("esc", lambda _: janela4.destroy())
    #keyboard.on_press_key("f6", lambda _: moverpdf("rel_nome.pdf"))
 
 
@@ -485,7 +485,8 @@ def rel_cpfcnpj(janela3):
    #escolhido=escolha.get()
   # keyboard.on_press_key("f3", lambda _: gerapdf3())
    janela4.bind("<F3>", gerapdf3)
-   keyboard.on_press_key("esc", lambda _: janela4.destroy())
+   janela4.bind("<F1>", lambda event: janela4.destroy())
+   #keyboard.on_press_key("esc", lambda _: janela4.destroy()) substitui pela linha acima
    #shutil.move("caminhoa/arquivo.txt", "caminhob/arquivo.txt")
 
 def rel_nomep(janela3):
@@ -520,7 +521,8 @@ def rel_nomep(janela3):
    escolhido=variaveis1.setescolhido(escolha.get())
   # keyboard.on_press_key("f3", lambda _: gerapdf2())
    janela4.bind("<F3>", gerapdf2)
-   keyboard.on_press_key("esc", lambda _: janela4.destroy())
+   janela4.bind("<Escape>", lambda event: janela4.destroy())
+   #keyboard.on_press_key("esc", lambda _: janela4.destroy())
   
    
 def rel_codigo(janela3):
@@ -557,8 +559,9 @@ def rel_codigo(janela3):
    #escolhido=variaveis1.setescolhido(escolha.get())
    
    #keyboard.on_press_key("f3", lambda _: gerapdf1())
-   janela4.bind("<F3>", gerapdf1)
-   keyboard.on_press_key("esc", lambda _: janela4.destroy())
+   janela4.bind("<Escape>", lambda event: janela4.destroy())
+   #keyboard.on_press_key("esc", lambda _: janela4.destroy())
+
    #shutil.move("caminhoa/arquivo.txt", "caminhob/arquivo.txt")def rel_codigo(janela3):
    
 
@@ -1102,7 +1105,8 @@ def alteracaocli_click(janela1):
      tab_order()
      tela.codigo.focus()
      tela.codigo.bind("<KeyRelease>", vercli1)
-     keyboard.on_press_key("esc", lambda _: manutencao.destroy())
+     manutencao.bind("<Escape>", lambda event: manutencao.destroy())
+     #keyboard.on_press_key("esc", lambda _: manutencao.destroy())
      
       
  
@@ -1163,7 +1167,8 @@ def excluircli_click(janela1):
      botao1=Button(manutencao, text='Excluir',command=exclusaocli)
      botao1.grid(row=10, column=0,padx=0,pady=50,sticky=W)
      tela.codigo.bind("<KeyRelease>", vercli1)
-     keyboard.on_press_key("esc", lambda _: manutencao.destroy())
+     manutencao.bind("<Escape>", lambda event: manutencao.destroy())
+     #keyboard.on_press_key("esc", lambda _: manutencao.destroy())
 # consultas
 
 def consulta_nome(janela3):
@@ -1177,7 +1182,8 @@ def consulta_nome(janela3):
    janela4.protocol("WM_DELETE_WINDOW", desativar_x) 
    centro=centralizacao(janela4,1330, 650, posx, posy)
    janela4.geometry("%dx%d+%d+%d" % (centro.largura1, centro.altura1, centro.posx, centro.posy))
-   keyboard.on_press_key("esc", lambda _: janela4.destroy())
+   janela4.bind("<Escape>", lambda event: janela4.destroy())
+   #keyboard.on_press_key("esc", lambda _: janela4.destroy())
    tv=ttk.Treeview(janela4,columns=('Codigo', 'Nome', 'Endereço', 'Telefone', 'Tipo', 'Cpf', 'Cnpj', 'Cep', 'E_mail' ), show= 'headings')
     
    tv.column('Codigo', minwidth=5, width=50)
@@ -1252,7 +1258,8 @@ def cosulta_cpf(janela3):
    janela4.protocol("WM_DELETE_WINDOW", desativar_x)
    centro=centralizacao(janela4,1330, 650, posx, posy)
    janela4.geometry("%dx%d+%d+%d" % (centro.largura1, centro.altura1, centro.posx, centro.posy))
-   keyboard.on_press_key("esc", lambda _: janela4.destroy())
+   janela4.bind("<Escape>", lambda event: janela4.destroy())
+   #keyboard.on_press_key("esc", lambda _: janela4.destroy())
    tv=ttk.Treeview(janela4,columns=('Codigo', 'Nome', 'Endereço', 'Telefone', 'Tipo', 'Cpf', 'Cnpj', 'Cep', 'E_mail' ), show= 'headings')
     
    tv.column('Codigo', minwidth=5, width=50)
@@ -1325,7 +1332,8 @@ def cosulta_cnpj(janela3):
    janela4.protocol("WM_DELETE_WINDOW", desativar_x)
    centro=centralizacao(janela4,1330, 650, posx, posy)
    janela4.geometry("%dx%d+%d+%d" % (centro.largura1, centro.altura1, centro.posx, centro.posy))
-   keyboard.on_press_key("esc", lambda _: janela4.destroy())
+   janela4.bind("<Escape>", lambda event: janela4.destroy())
+   #keyboard.on_press_key("esc", lambda _: janela4.destroy())
    tv=ttk.Treeview(janela4,columns=('Codigo', 'Nome', 'Endereço', 'Telefone', 'Tipo', 'Cpf', 'Cnpj', 'Cep', 'E_mail' ), show= 'headings')
     
    tv.column('Codigo', minwidth=5, width=50)
@@ -1444,7 +1452,8 @@ def consulta_codigo(janela3):
    janela4.protocol("WM_DELETE_WINDOW", desativar_x) 
    centro=centralizacao(janela4,1330, 650, posx, posy)
    janela4.geometry("%dx%d+%d+%d" % (centro.largura1, centro.altura1, centro.posx, centro.posy))
-   keyboard.on_press_key("esc", lambda _: janela4.destroy())
+   #keyboard.on_press_key("esc", lambda _: janela4.destroy())
+   janela4.bind("<Escape>", lambda event: janela4.destroy())
    tv=ttk.Treeview(janela4,columns=('Codigo', 'Nome', 'Endereço', 'Telefone', 'Tipo', 'Cpf', 'Cnpj', 'Cep', 'E_mail' ), show= 'headings')
     
    tv.column('Codigo', minwidth=5, width=50)
@@ -1541,7 +1550,8 @@ def consulta_porcao(janela3):
    janela4.protocol("WM_DELETE_WINDOW", desativar_x) 
    centro=centralizacao(janela4,1330, 650, posx, posy)
    janela4.geometry("%dx%d+%d+%d" % (centro.largura1, centro.altura1, centro.posx, centro.posy))
-   keyboard.on_press_key("esc", lambda _: janela4.destroy())
+   #keyboard.on_press_key("esc", lambda _: janela4.destroy())
+   janela4.bind("<Escape>", lambda event: janela4.destroy())
    tv=ttk.Treeview(janela4,columns=('Codigo', 'Nome', 'Endereço', 'Telefone', 'Tipo', 'Cpf', 'Cnpj', 'Cep', 'E_mail' ), show= 'headings')
    
    tv.column('Codigo', minwidth=5, width=50)
@@ -1636,7 +1646,8 @@ def cliente_menu(janela1):
  centro=centralizacao(janela3,largura, altura, posx, posy)
  criartabela(janela3) 
  janela3.geometry("%dx%d+%d+%d" % (centro.largura1, centro.altura1, centro.posx, centro.posy))
- keyboard.on_press_key("f1", lambda _: janela3.destroy())
+ #keyboard.on_press_key("f1", lambda _: janela3.destroy())
+ janela3.bind("<F1>", lambda event: janela3.destroy())
  #janela3.mainloop()
 
 
