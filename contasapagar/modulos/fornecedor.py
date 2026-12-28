@@ -56,7 +56,8 @@ def verfornec1(event):
       
         tela.codigo.focus()
         return
-   codigomem=tela.codigo.get()         
+   codigomem=tela.codigo.get().strip()
+        
    sql=  f"SELECT * FROM fornecedor WHERE codigo = ?"  
    mensagem="fornecedor"       
    
@@ -270,7 +271,7 @@ def gerapdf2(event):
    #escolhido=escolha.get()
    escolhido=variaveis1.setescolhido(escolha.get())
    escolhido=variaveis1.getescolhido()
-   nomemem1= nomemem.get()
+   nomemem1= nomemem.get().strip()
      
    try: 
       banco = sqlite3.connect('contaspagar.db')
@@ -595,7 +596,7 @@ def verificacodigo():
        return 
    
    try:
-       cursor.execute(f"SELECT * FROM fornecedor WHERE codigo = '{codigomem}'")
+       cursor.execute("SELECT * FROM fornecedor WHERE codigo = ?",(codigomem,))
        sqlres=cursor.fetchall()
        cursor.close() 
        if len(sqlres) == 0:  
@@ -635,7 +636,7 @@ def consultafor():
       banco = sqlite3.connect('contaspagar.db')
       cursor = banco.cursor()
       try:
-       codigomem=tela.codigo.get()
+       codigomem=tela.codigo.get().strip()
        #cursor.execute(f"SELECT * FROM fornecedor WHERE codigo = '{codigomem}'") assim não deve ser feito
        cursor.execute("SELECT * FROM fornecedor WHERE codigo = ?", (codigomem,))
        #ou assim
@@ -1509,16 +1510,17 @@ def consulta_codigo(janela3):
    
 def tecla_obtida(event):
     tv.delete(*tv.get_children())
-    nomemem1= nomemem.get()
+    nomemem1= nomemem.get().strip()
     try: 
          banco = sqlite3.connect('contaspagar.db')
          cursor = banco.cursor()
          
          #cursor.execute(f"SELECT * FROM fornecedor WHERE codigo = '{codigomem}'")
          #sqlres=cursor.fetchall()
-         nomemem1="%"+nomemem1+"%"
+         #nomemem1="%"+nomemem1+"%"
+         nomemem1=f"%{nomemem1}%"  
          try:
-               cursor.execute(f"SELECT *  FROM fornecedor  WHERE nome LIKE '{nomemem1}'  ORDER BY nome ASC")
+               cursor.execute("SELECT *  FROM fornecedor  WHERE nome LIKE ? ORDER BY nome ASC",(nomemem1,))
                sqlres=cursor.fetchall()
                
           

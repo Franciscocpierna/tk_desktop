@@ -50,7 +50,7 @@ def vercli1(event):
       
         tela.codigo.focus()
         return
-   codigomem=tela.codigo.get()         
+   codigomem=tela.codigo.get().strip()         
    #sql=  f"SELECT * FROM cliente WHERE codigo = '{codigomem}'"  
    sql = "SELECT * FROM cliente WHERE codigo = ?"
    mensagem="cliente"       
@@ -282,7 +282,7 @@ def gerapdf2(event):
       cursor = banco.cursor()
       #nomemem1= "%"+nomemem1+"%"
       #nomemem1 = f"%{nomemem1}%"
-      texto = str(nomemem.get() or "").strip()
+      texto = nomemem.get().strip()
       padrao_nome = f"%{texto}%"
       try:
         cursor.execute("SELECT *  FROM cliente  WHERE nome LIKE ?  ORDER BY nome ASC", (padrao_nome,))
@@ -595,7 +595,7 @@ def criartabela(janela3):
 
 def verificacodigo():
    manutencao=variaveis.getmanutencao()
-   texto = str(tela.codigo.get().upper() or "").strip()
+   texto = tela.codigo.get().upper().strip()
    padrao_nome = f"%{texto}%"
    #codigomem=tela.codigo.get().upper()
    try:
@@ -653,7 +653,7 @@ def consultacli():
       banco = sqlite3.connect('contaspagar.db')
       cursor = banco.cursor()
       try:
-       codigomem=tela.codigo.get()
+       codigomem=tela.codigo.get().strip()
        #cursor.execute(f"SELECT * FROM cliente WHERE codigo = '{codigomem}'")
        cursor.execute("SELECT * FROM cliente WHERE codigo = ?", (codigomem,))
        sqlres=cursor.fetchall()
@@ -1502,7 +1502,7 @@ def consulta_codigo(janela3):
    
 def tecla_obtida(event):
     tv.delete(*tv.get_children())
-    nomemem1= nomemem.get()
+    nomemem1= nomemem.get().strip()
     try: 
          banco = sqlite3.connect('contaspagar.db')
          cursor = banco.cursor()
