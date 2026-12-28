@@ -51,7 +51,8 @@ def vercli1(event):
         tela.codigo.focus()
         return
    codigomem=tela.codigo.get()         
-   sql=  f"SELECT * FROM cliente WHERE codigo = '{codigomem}'"  
+   #sql=  f"SELECT * FROM cliente WHERE codigo = '{codigomem}'"  
+   sql = "SELECT * FROM cliente WHERE codigo = ?"
    mensagem="cliente"       
    
    
@@ -101,7 +102,7 @@ def lertabela2(sql,codigomem,manutencao,mensagem,opcao):
        return sqlres 
    
    try:
-       cursor.execute(sql)
+       cursor.execute(sql, (codigomem,))
        sqlres=cursor.fetchall()
        cursor.close() 
        if len(sqlres) == 0: 
@@ -274,14 +275,17 @@ def gerapdf2(event):
    #escolhido=escolha.get()
    escolhido=variaveis1.setescolhido(escolha.get())
    escolhido=variaveis1.getescolhido()
-   nomemem1= nomemem.get()
+   #nomemem1= nomemem.get()
      
    try: 
       banco = sqlite3.connect('contaspagar.db')
       cursor = banco.cursor()
-      nomemem1= "%"+nomemem1+"%"
+      #nomemem1= "%"+nomemem1+"%"
+      #nomemem1 = f"%{nomemem1}%"
+      texto = str(nomemem.get() or "").strip()
+      padrao_nome = f"%{texto}%"
       try:
-        cursor.execute(f"SELECT *  FROM cliente  WHERE nome LIKE '{nomemem1}'  ORDER BY nome ASC")
+        cursor.execute("SELECT *  FROM cliente  WHERE nome LIKE ?  ORDER BY nome ASC", (padrao_nome,))
      
         sqlres=cursor.fetchall()
         if len(sqlres) == 0:
@@ -591,8 +595,9 @@ def criartabela(janela3):
 
 def verificacodigo():
    manutencao=variaveis.getmanutencao()
-   
-   codigomem=tela.codigo.get().upper()
+   texto = str(tela.codigo.get().upper() or "").strip()
+   padrao_nome = f"%{texto}%"
+   #codigomem=tela.codigo.get().upper()
    try:
        banco = sqlite3.connect('contaspagar.db')
        cursor = banco.cursor()
@@ -605,7 +610,7 @@ def verificacodigo():
        return 
    
    try:
-       cursor.execute("SELECT * FROM cliente WHERE codigo = ?", (codigomem,))
+       cursor.execute("SELECT * FROM cliente WHERE codigo = ?", (padrao_nome,))
        #cursor.execute(f"SELECT * FROM cliente WHERE codigo = '{codigomem}'")
        sqlres=cursor.fetchall()
        cursor.close() 
@@ -1504,9 +1509,11 @@ def tecla_obtida(event):
          
          #cursor.execute(f"SELECT * FROM cliente WHERE codigo = '{codigomem}'")
          #sqlres=cursor.fetchall()
-         nomemem1="%"+nomemem1+"%"
+         #nomemem1="%"+nomemem1+"%"
+         padrao_nome = f"%{nomemem1}%"
          try:
-               cursor.execute(f"SELECT *  FROM cliente  WHERE nome LIKE '{nomemem1}'  ORDER BY nome ASC")
+               cursor.execute("SELECT * FROM cliente WHERE nome LIKE ? ORDER BY nome ASC",(padrao_nome,))
+               #cursor.execute(f"SELECT *  FROM cliente  WHERE nome LIKE '{nomemem1}'  ORDER BY nome ASC")
                sqlres=cursor.fetchall()
                
           

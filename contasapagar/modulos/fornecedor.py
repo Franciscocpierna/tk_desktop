@@ -57,7 +57,7 @@ def verfornec1(event):
         tela.codigo.focus()
         return
    codigomem=tela.codigo.get()         
-   sql=  f"SELECT * FROM fornecedor WHERE codigo = '{codigomem}'"  
+   sql=  f"SELECT * FROM fornecedor WHERE codigo = ?"  
    mensagem="fornecedor"       
    
    
@@ -97,7 +97,7 @@ def lertabela2(sql,codigomem,manutencao,mensagem,opcao):
        return sqlres 
    
    try:
-       cursor.execute(sql)
+       cursor.execute(sql, (codigomem,))
        sqlres=cursor.fetchall()
        cursor.close() 
        if len(sqlres) == 0: 
