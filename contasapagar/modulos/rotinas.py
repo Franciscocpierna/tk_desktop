@@ -175,7 +175,7 @@ def lertabela(sql,codigomem,manutencao,mensagem,opcao=0):
        return sqlres 
    
    try:
-       cursor.execute(sql)
+       cursor.execute(sql,(codigomem,))
        sqlres=cursor.fetchall()
        cursor.close() 
        if len(sqlres) == 0:

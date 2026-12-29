@@ -236,9 +236,9 @@ def gerapdf3(event):
       cursor = banco.cursor()
       try:
         if escolhido1 == "A":
-          cursor.execute(f"SELECT *  FROM  cliente ORDER BY cpf ASC")
+          cursor.execute("SELECT *  FROM  cliente ORDER BY cpf ASC")
         else:
-          cursor.execute(f"SELECT *  FROM  cliente ORDER BY cnpj ASC")
+          cursor.execute("SELECT *  FROM  cliente ORDER BY cnpj ASC")
 
       
         
@@ -328,9 +328,9 @@ def gerapdf1(event):
       cursor = banco.cursor()
       try:
         if escolhido1 == "A":
-          cursor.execute(f"SELECT *  FROM  cliente ORDER BY codigo ASC")
+          cursor.execute("SELECT *  FROM  cliente ORDER BY codigo ASC")
         else:
-          cursor.execute(f"SELECT *  FROM  cliente ORDER BY codigo DESC")
+          cursor.execute("SELECT *  FROM  cliente ORDER BY codigo DESC")
 
       
         
@@ -372,7 +372,7 @@ def gerapdf(event):
       cursor = banco.cursor()
       try:
         
-        cursor.execute(f"SELECT *  FROM  cliente ORDER BY nome ASC")
+        cursor.execute("SELECT *  FROM  cliente ORDER BY nome ASC")
 
         sqlres=cursor.fetchall()
      
@@ -1226,7 +1226,7 @@ def consulta_nome(janela3):
       banco = sqlite3.connect('contaspagar.db')
       cursor = banco.cursor()
       try:
-        cursor.execute(f"SELECT *  FROM  cliente ORDER BY nome")
+        cursor.execute("SELECT *  FROM  cliente ORDER BY nome")
         sqlres=cursor.fetchall()
      
     
@@ -1302,7 +1302,7 @@ def cosulta_cpf(janela3):
       banco = sqlite3.connect('contaspagar.db')
       cursor = banco.cursor()
       try:
-        cursor.execute(f"SELECT *  FROM  cliente ORDER BY cpf")
+        cursor.execute("SELECT *  FROM  cliente ORDER BY cpf")
         sqlres=cursor.fetchall()
      
     
@@ -1376,7 +1376,7 @@ def cosulta_cnpj(janela3):
       banco = sqlite3.connect('contaspagar.db')
       cursor = banco.cursor()
       try:
-        cursor.execute(f"SELECT *  FROM  cliente ORDER BY cnpj")
+        cursor.execute("SELECT *  FROM  cliente ORDER BY cnpj")
         sqlres=cursor.fetchall()
      
     
@@ -1412,9 +1412,9 @@ def consultacodigoopcao(event):
       cursor = banco.cursor()
       try:
         if escolhido == "A":
-          cursor.execute(f"SELECT *  FROM  cliente ORDER BY codigo ASC")
+          cursor.execute("SELECT *  FROM  cliente ORDER BY codigo ASC")
         else:
-          cursor.execute(f"SELECT *  FROM  cliente ORDER BY codigo DESC")
+          cursor.execute("SELECT *  FROM  cliente ORDER BY codigo DESC")
 
         sqlres=cursor.fetchall()
      

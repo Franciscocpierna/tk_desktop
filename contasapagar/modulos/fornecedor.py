@@ -58,7 +58,7 @@ def verfornec1(event):
         return
    codigomem=tela.codigo.get().strip()
         
-   sql=  f"SELECT * FROM fornecedor WHERE codigo = ?"  
+   sql=  "SELECT * FROM fornecedor WHERE codigo = ?"  
    mensagem="fornecedor"       
    
    
@@ -232,9 +232,9 @@ def gerapdf3(event):
       cursor = banco.cursor()
       try:
         if escolhido1 == "A":
-          cursor.execute(f"SELECT *  FROM  fornecedor ORDER BY cpf ASC")
+          cursor.execute("SELECT *  FROM  fornecedor ORDER BY cpf ASC")
         else:
-          cursor.execute(f"SELECT *  FROM  fornecedor ORDER BY cnpj ASC")
+          cursor.execute("SELECT *  FROM  fornecedor ORDER BY cnpj ASC")
 
       
         
@@ -272,11 +272,12 @@ def gerapdf2(event):
    escolhido=variaveis1.setescolhido(escolha.get())
    escolhido=variaveis1.getescolhido()
    nomemem1= nomemem.get().strip()
+   
      
    try: 
       banco = sqlite3.connect('contaspagar.db')
       cursor = banco.cursor()
-      nomemem1= "%"+nomemem1+"%"
+            
       try:
         #cursor.execute(f"SELECT *  FROM fornecedor  WHERE nome LIKE '{nomemem1}'  ORDER BY nome ASC")
         # Exemplo para SQLite
@@ -321,9 +322,9 @@ def gerapdf1(event):
       cursor = banco.cursor()
       try:
         if escolhido1 == "A":
-          cursor.execute(f"SELECT *  FROM  fornecedor ORDER BY codigo ASC")
+          cursor.execute("SELECT *  FROM  fornecedor ORDER BY codigo ASC")
         else:
-          cursor.execute(f"SELECT *  FROM  fornecedor ORDER BY codigo DESC")
+          cursor.execute("SELECT *  FROM  fornecedor ORDER BY codigo DESC")
 
       
         
@@ -366,7 +367,7 @@ def gerapdf(event):
       cursor = banco.cursor()
       try:
         
-        cursor.execute(f"SELECT *  FROM  fornecedor ORDER BY nome ASC")
+        cursor.execute("SELECT *  FROM  fornecedor ORDER BY nome ASC")
 
         sqlres=cursor.fetchall()
      
@@ -583,7 +584,7 @@ def criartabela(janela3):
 def verificacodigo():
    manutencao=variaveis.getmanutencao()
    
-   codigomem=tela.codigo.get().upper
+   codigomem=tela.codigo.get().upper()
    try:
        banco = sqlite3.connect('contaspagar.db')
        cursor = banco.cursor()
@@ -1135,7 +1136,7 @@ def alteracaofor_click(janela1):
       
      
 def exclusaofor():
-    codigomem=tela.codigo.get()
+    codigomem=tela.codigo.get().strip()
     sqlres= consultafor()
     if len(sqlres)==0:
       limpacamposfor()
@@ -1239,7 +1240,7 @@ def consulta_nome(janela3):
       banco = sqlite3.connect('contaspagar.db')
       cursor = banco.cursor()
       try:
-        cursor.execute(f"SELECT *  FROM  fornecedor ORDER BY nome")
+        cursor.execute("SELECT *  FROM  fornecedor ORDER BY nome")
         sqlres=cursor.fetchall()
      
     
@@ -1313,7 +1314,7 @@ def cosulta_cpf(janela3):
       banco = sqlite3.connect('contaspagar.db')
       cursor = banco.cursor()
       try:
-        cursor.execute(f"SELECT *  FROM  fornecedor ORDER BY cpf")
+        cursor.execute("SELECT *  FROM  fornecedor ORDER BY cpf")
         sqlres=cursor.fetchall()
      
     
@@ -1385,7 +1386,7 @@ def cosulta_cnpj(janela3):
       banco = sqlite3.connect('contaspagar.db')
       cursor = banco.cursor()
       try:
-        cursor.execute(f"SELECT *  FROM  fornecedor ORDER BY cnpj")
+        cursor.execute("SELECT *  FROM  fornecedor ORDER BY cnpj")
         sqlres=cursor.fetchall()
      
     
@@ -1422,9 +1423,9 @@ def consultacodigoopcao(event):
       cursor = banco.cursor()
       try:
         if escolhido == "A":
-          cursor.execute(f"SELECT *  FROM  fornecedor ORDER BY codigo ASC")
+          cursor.execute("SELECT *  FROM  fornecedor ORDER BY codigo ASC")
         else:
-          cursor.execute(f"SELECT *  FROM  fornecedor ORDER BY codigo DESC")
+          cursor.execute("SELECT *  FROM  fornecedor ORDER BY codigo DESC")
 
         sqlres=cursor.fetchall()
      

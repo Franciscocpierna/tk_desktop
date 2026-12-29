@@ -51,7 +51,7 @@ def vercodigo(event):
   mensagem= "Produto"  
    
   opcao=variaveis.getopcao()           
-  sql=  f"SELECT nome FROM produto WHERE codigo = '{prodmem}'"  
+  sql=  "SELECT nome FROM produto WHERE codigo = ?"  
   sqlres=lertabela(sql,prodmem,manutencao,mensagem,opcao)
   if len(sqlres)==0: 
       if opcao==1:
@@ -179,9 +179,9 @@ def gerapf1(event):
       cursor = banco.cursor()
       try:
         if escolhido1 == "A":
-          cursor.execute(f"SELECT *  FROM  produto ORDER BY codigo ASC")
+          cursor.execute("SELECT *  FROM  produto ORDER BY codigo ASC")
         else:
-          cursor.execute(f"SELECT *  FROM  produto ORDER BY codigo DESC")
+          cursor.execute("SELECT *  FROM  produto ORDER BY codigo DESC")
 
       
         
@@ -223,7 +223,7 @@ def gerapf(event):
       cursor = banco.cursor()
       try:
         
-        cursor.execute(f"SELECT *  FROM  produto ORDER BY nome ASC")
+        cursor.execute("SELECT *  FROM  produto ORDER BY nome ASC")
 
         sqlres=cursor.fetchall()
      
@@ -678,7 +678,7 @@ def consulta_nome1(janela3):
       banco = sqlite3.connect('contaspagar.db')
       cursor = banco.cursor()
       try:
-        cursor.execute(f"SELECT *  FROM  produto ORDER BY nome")
+        cursor.execute("SELECT *  FROM  produto ORDER BY nome")
         sqlres=cursor.fetchall()
      
     
@@ -717,9 +717,9 @@ def consultacodigoopcao1(event):
       cursor = banco.cursor()
       try:
         if escolhido == "A":
-          cursor.execute(f"SELECT *  FROM  produto ORDER BY codigo ASC")
+          cursor.execute("SELECT *  FROM  produto ORDER BY codigo ASC")
         else:
-          cursor.execute(f"SELECT *  FROM  produto ORDER BY codigo DESC")
+          cursor.execute("SELECT *  FROM  produto ORDER BY codigo DESC")
 
         sqlres=cursor.fetchall()
      
