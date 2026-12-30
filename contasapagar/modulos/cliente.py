@@ -1074,10 +1074,17 @@ def alteracaocli():
                 codigomem  # Este último corresponde ao WHERE codigo = ?
            )
 
-           cursor.execute(sql, valores)                           
+           cursor.execute(sql, valores)
+           afetados = cursor.rowcount  #pode usar no UPDATE e DELETE desssa forma não use select
+           # para ver se codigo existe, um acesso a menos no Banco de dados
+
+           if afetados == 0:
+               messagebox1("Atenção", "Código não encontrado.", manutencao)
+           else:
+               messagebox1("registro ALterado com sucesso",manutencao)                            
            banco.commit()
            cursor.close()     
-           messagebox1("registro Alterado com sucesso",manutencao)
+           #messagebox1("registro Alterado com sucesso",manutencao)
            limpacamposcli()   
            tela.codigo.focus()
       except Error as ex:
@@ -1134,9 +1141,16 @@ def exclusaocli():
         
         try:
            cursor.execute("DELETE  FROM cliente WHERE codigo = ?",(codigomem,))
+           afetados = cursor.rowcount  #pode usar no UPDATE e DELETE desssa forma não use select
+           # para ver se codigo existe, um acesso a menos no Banco de dados
+
+           if afetados == 0:
+               messagebox1("Atenção", "Código não encontrado.", manutencao)
+           else:
+               messagebox1("registro Excluido com sucesso",manutencao) 
            banco.commit()
            cursor.close()     
-           messagebox1("Registro Excluido com sucesso",manutencao)
+           #messagebox1("Registro Excluido com sucesso",manutencao)
            limpacamposcli()   
            tela.codigo.focus()
         except Error as ex:
