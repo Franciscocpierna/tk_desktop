@@ -1133,7 +1133,7 @@ def exclusaocli():
         cursor = banco.cursor()
         
         try:
-           cursor.execute(f"DELETE  FROM cliente WHERE codigo = '{codigomem}'")
+           cursor.execute("DELETE  FROM cliente WHERE codigo = ?",(codigomem,))
            banco.commit()
            cursor.close()     
            messagebox1("Registro Excluido com sucesso",manutencao)

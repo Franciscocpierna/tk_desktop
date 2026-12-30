@@ -1150,7 +1150,7 @@ def exclusaofor():
         cursor = banco.cursor()
         
         try:
-           cursor.execute(f"DELETE  FROM fornecedor WHERE codigo = '{codigomem}'")
+           cursor.execute("DELETE  FROM fornecedor WHERE codigo =  ?",(codigomem,))
            banco.commit()
            cursor.close()     
            messagebox1("Registro Excluido com sucesso",manutencao)

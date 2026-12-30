@@ -533,15 +533,23 @@ def alteracaoprod():
           
 
       try:
-           cursor.execute(f'''UPDATE produto SET codigo = '{codigomem}',
-                                                    nome ='{nomemem}'
-                                                    WHERE codigo = '{codigomem}' ''')
-               
+           sql='''UPDATE produto SET nome = ? WHERE codigo = ?'''
+           
+           valores = (nomemem,codigomem)
+           
+           cursor.execute(sql, valores)
 
+           afetados = cursor.rowcount  #pode usar no UPDATE e DELETE desssa forma não use select
+           # para ver se codigo existe, um acesso a menos no Banco de dados
+
+           if afetados == 0:
+               messagebox1("Atenção", "Código não encontrado.", manutencao)
+           else:
+               messagebox1("registro Alterado com sucesso",manutencao) 
                                       
            banco.commit()
            cursor.close()     
-           messagebox1("registro Alterado com sucesso",manutencao)
+           
            limpacamposprod()   
            tela.codigo.focus()
       except Error as ex:
@@ -599,10 +607,17 @@ def exclusaoprod():
         cursor = banco.cursor()
         
         try:
-           cursor.execute(f"DELETE  FROM produto WHERE codigo = '{codigomem}'")
+           cursor.execute("DELETE  FROM produto WHERE codigo = ?",(codigomem,))
+           afetados = cursor.rowcount  #pode usar no UPDATE e DELETE desssa forma não use select
+           # para ver se codigo existe, um acesso a menos no Banco de dados
+
+           if afetados == 0:
+               messagebox1("Atenção", "Código não encontrado.", manutencao)
+           else:
+               messagebox1("registro Excluido com sucesso",manutencao) 
            banco.commit()
            cursor.close()     
-           messagebox1("Registro Excluido com sucesso",manutencao)
+           #messagebox1("Registro Excluido com sucesso",manutencao)
            limpacamposprod()   
            tela.codigo.focus()
         except Error as ex:
