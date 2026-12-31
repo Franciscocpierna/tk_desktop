@@ -2168,48 +2168,46 @@ def alteracaocontas():
          #                                            produto='{produtomem}' WHERE codigo = '{codigomem}' AND documento= '{documentomem}' AND tparcela='{tparcelamem}' ''')
                
            sql = """
-               UPDATE contas 
-               SET codigo = ?,
-                  compra = ?,
-                  vencimento = ?,
-                  descricao = ?,
-                  pagamento = ?,
-                  tipo = ?,
-                  valpagar = ?,
-                  desconto = ?,
-                  juros = ?,
-                  documento = ?,
-                  tparcela = ?,
-                  cs = ?,
-                  produto = ?
-                  inclusao = ? 
+               UPDATE contas
+               SET
+               compra = ?,
+               vencimento = ?,
+               descricao = ?,
+               pagamento = ?,
+               tipo = ?,
+               valpagar = ?,
+               desconto = ?,
+               juros = ?,
+               cs = ?,
+               produto = ?,
+               inclusao = ?
                WHERE codigo = ? AND documento = ? AND tparcela = ?
-            """
+               """
 
-            # A ordem dos valores na tupla deve corresponder exatamente à ordem das interrogações (?) acima
-           # A ordem na tupla bate exatamente com a ordem das interrogações acima:
            valores = (
-               codigomem,      # 1. SET codigo
-               compramem,      # 2. SET compra
-               vencimentomem,  # 3. SET vencimento
-               descricaomem,   # 4. SET descricao
-               pagamentomem,   # 5. SET pagamento
-               tipomem,        # 6. SET tipo
-               valpagarmem,    # 7. SET valpagar
-               descontomem,    # 8. SET desconto
-               jurosmem,       # 9. SET juros
-               documentomem,   # 10. SET documento
-               tparcelamem,    # 11. SET tparcela
-               csmem,          # 12. SET cs
-               produtomem,     # 13. SET produto
-               inclusaomem,    # 14. SET inclusao
-               codigomem,      # 15. WHERE codigo
-               documentomem,   # 16. WHERE documento
-               tparcelamem     # 17. WHERE tparcela
-            )
-
+               compramem,
+               vencimentomem,
+               descricaomem,
+               pagamentomem,
+               tipomem,
+               valpagarmem,
+               descontomem,
+               jurosmem,
+               csmem,
+               produtomem,
+               inclusaomem,
+               codigomem,
+               documentomem,
+               tparcelamem,
+              ) 
            cursor.execute(sql, valores) 
-                                      
+           afetados = cursor.rowcount  #pode usar no UPDATE e DELETE desssa forma não use select
+           # para ver se codigo existe, um acesso a menos no Banco de dados
+
+           if afetados == 0:
+               messagebox1("Atenção", "Código não encontrado.", manutencao)
+           else:
+               messagebox1("registro ALTERADO com sucesso",manutencao)                            
            banco.commit()
            cursor.close()     
            messagebox1("registro Alterado com sucesso",manutencao)
@@ -2308,10 +2306,19 @@ def exclusaocontas():
         cursor = banco.cursor()
         
         try:
-           cursor.execute(f"DELETE  FROM contas WHERE codigo = '{codigomem}' AND documento= '{documentomem}' AND tparcela='{tparcelamem}'")
+           #cursor.execute(f"DELETE  FROM contas WHERE codigo = '{codigomem}' AND documento= '{documentomem}' AND tparcela='{tparcelamem}'")
+           cursor.execute("DELETE  FROM contas WHERE codigo = ? AND documento= ? AND tparcela = ?", (codigomem, documentomem, tparcelamem))
+           afetados = cursor.rowcount  #pode usar no UPDATE e DELETE desssa forma não use select
+           # para ver se codigo existe, um acesso a menos no Banco de dados
+
+           if afetados == 0:
+               messagebox1("Atenção", "Código não encontrado.", manutencao)
+           else:
+               messagebox1("registro EXCLUIDO com sucesso",manutencao)               
            banco.commit()
            cursor.close()     
-           messagebox1("Registro Excluido com sucesso",manutencao)
+
+           #messagebox1("Registro Excluido com sucesso",manutencao)
            limpacamposcontas()   
            tela.codigo.focus()
         except Error as ex:
@@ -2383,12 +2390,12 @@ def consultacompraopcao(event):
       cursor = banco.cursor()
       try:
         if escolhido == "A":
-          cursor.execute(f'''SELECT a.codigo,b.nome,a.compra,a.vencimento,a.descricao,a.pagamento,
+          cursor.execute('''SELECT a.codigo,b.nome,a.compra,a.vencimento,a.descricao,a.pagamento,
                                     a.tipo,c.nome,a.valpagar,a.desconto,a.juros,a.documento,a.tparcela,a.cs,a.produto,d.nome
                                     FROM  contas a, fornecedor b, tipo c, produto d WHERE a.codigo = b.codigo AND a.tipo = c.codigo AND a.produto = d.codigo  ORDER BY a.compra ASC''')
    
         else:
-          cursor.execute(f'''SELECT a.codigo,b.nome,a.compra,a.vencimento,a.descricao,a.pagamento,
+          cursor.execute('''SELECT a.codigo,b.nome,a.compra,a.vencimento,a.descricao,a.pagamento,
                                     a.tipo,c.nome,a.valpagar,a.desconto,a.juros,a.documento,a.tparcela,a.cs,a.produto,d.nome
                                     FROM  contas a, fornecedor b, tipo c, produto d WHERE a.codigo = b.codigo AND a.tipo = c.codigo AND a.produto = d.codigo  ORDER BY a.compra DESC''')
         sqlres=cursor.fetchall()
