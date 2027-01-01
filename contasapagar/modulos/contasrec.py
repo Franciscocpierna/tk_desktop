@@ -365,12 +365,12 @@ def gerapdv(event):
         elif escolhido1 == "A" and dataini.get()!="":
            cursor.execute('''SELECT a.codigo,b.nome,a.compra,a.vencimento,a.descricao,a.pagamento,
                                     a.valpagar,a.documento,a.tparcela,a.inclusao
-                                    FROM  contasrec a, cliente b WHERE a.codigo = b.codigo  AND strftime("%Y-%m-%d",a.vencimento) >= '{memini}' AND strftime("%Y-%m-%d",a.vencimento) <='{memfim}' ORDER BY a.vencimento ASC''')  
+                                    FROM  contasrec a, cliente b WHERE a.codigo = b.codigo  AND strftime("%Y-%m-%d",a.vencimento) >= ? AND strftime("%Y-%m-%d",a.vencimento) <= ? ORDER BY a.vencimento ASC''', (memini, memfim))  
         
         else:
            cursor.execute('''SELECT a.codigo,b.nome,a.compra,a.vencimento,a.descricao,a.pagamento,
                                     a.valpagar,a.documento,a.tparcela,a.inclusao
-                                    FROM  contasrec a, cliente b WHERE a.codigo = b.codigo  AND strftime("%Y-%m-%d",a.vencimento) >= '{memini}' AND strftime("%Y-%m-%d",a.vencimento) <='{memfim}' ORDER BY a.vencimento DESC''')  
+                                    FROM  contasrec a, cliente b WHERE a.codigo = b.codigo  AND strftime("%Y-%m-%d",a.vencimento) >= ? AND strftime("%Y-%m-%d",a.vencimento) <= ? ORDER BY a.vencimento DESC''', (memini, memfim))  
 
       
         
@@ -496,15 +496,15 @@ def geracaixa(event):
       cursor = banco.cursor()
       try:
        if escolhido1 == "A":
-           cursor.execute(f'''SELECT a.codigo,c.nome,a.pagamento,a.valpagar,a.documento,a.tparcela,a.vencimento FROM  contasrec a, cliente c   WHERE a.codigo = c.codigo AND  strftime("%Y-%m-%d",a.pagamento) >= '{memini}' AND strftime("%Y-%m-%d",a.pagamento) <='{memfim}' ORDER BY a.pagamento ASC''')  
+           cursor.execute(f'''SELECT a.codigo,c.nome,a.pagamento,a.valpagar,a.documento,a.tparcela,a.vencimento FROM  contasrec a, cliente c   WHERE a.codigo = c.codigo AND  strftime("%Y-%m-%d",a.pagamento) >= ? AND strftime("%Y-%m-%d",a.pagamento) <= ? ORDER BY a.pagamento ASC''', (memini, memfim))  
            sqlres=cursor.fetchall()
-           cursor.execute(f'''SELECT b.codigo,d.nome,b.pagamento,b.valpagar,b.documento,b.tparcela,b.vencimento FROM  contas b, fornecedor d  WHERE b.codigo = d.codigo AND strftime("%Y-%m-%d",b.pagamento) >= '{memini}' AND strftime("%Y-%m-%d",b.pagamento) <='{memfim}' ORDER BY b.pagamento ASC''')  
+           cursor.execute(f'''SELECT b.codigo,d.nome,b.pagamento,b.valpagar,b.documento,b.tparcela,b.vencimento FROM  contas b, fornecedor d  WHERE b.codigo = d.codigo AND strftime("%Y-%m-%d",b.pagamento) >= ? AND strftime("%Y-%m-%d",b.pagamento) <= ? ORDER BY b.pagamento ASC''', (memini, memfim))  
            sqlres1=cursor.fetchall()
            
        else:
-           cursor.execute(f'''SELECT a.codigo,c.nome,a.pagamento,a.valpagar,a.documento,a.tparcela,a.vencimento FROM  contasrec a, cliente c   WHERE a.codigo = c.codigo AND  strftime("%Y-%m-%d",a.pagamento) >= '{memini}' AND strftime("%Y-%m-%d",a.pagamento) <='{memfim}' ORDER BY a.pagamento DESC''')  
+           cursor.execute(f'''SELECT a.codigo,c.nome,a.pagamento,a.valpagar,a.documento,a.tparcela,a.vencimento FROM  contasrec a, cliente c   WHERE a.codigo = c.codigo AND  strftime("%Y-%m-%d",a.pagamento) >= ? AND strftime("%Y-%m-%d",a.pagamento) <= ? ORDER BY a.pagamento DESC''', (memini, memfim))  
            sqlres=cursor.fetchall()
-           cursor.execute(f'''SELECT b.codigo,d.nome,b.pagamento,b.valpagar,b.documento,b.tparcela,b.vencimento FROM  contas b, fornecedor d  WHERE b.codigo = d.codigo AND strftime("%Y-%m-%d",b.pagamento) >= '{memini}' AND strftime("%Y-%m-%d",b.pagamento) <='{memfim}' ORDER BY b.pagamento DESC''')  
+           cursor.execute(f'''SELECT b.codigo,d.nome,b.pagamento,b.valpagar,b.documento,b.tparcela,b.vencimento FROM  contas b, fornecedor d  WHERE b.codigo = d.codigo AND strftime("%Y-%m-%d",b.pagamento) >= ? AND strftime("%Y-%m-%d",b.pagamento) <= ? ORDER BY b.pagamento DESC''', (memini, memfim))  
            sqlres1=cursor.fetchall()
           
        if len(sqlres) == 0:
@@ -568,15 +568,15 @@ def geracaixap(event):
       cursor = banco.cursor()
       try:
        if escolhido1 == "A":
-           cursor.execute(f'''SELECT a.codigo,c.nome,a.pagamento,a.valpagar,a.documento,a.tparcela,a.vencimento FROM  contasrec a, cliente c   WHERE a.codigo = c.codigo AND  strftime("%Y-%m-%d",a.vencimento) >= '{memini}' AND strftime("%Y-%m-%d",a.vencimento) <='{memfim}' ORDER BY a.vencimento ASC''')  
+           cursor.execute('''SELECT a.codigo,c.nome,a.pagamento,a.valpagar,a.documento,a.tparcela,a.vencimento FROM  contasrec a, cliente c   WHERE a.codigo = c.codigo AND  strftime("%Y-%m-%d",a.vencimento) >= ? AND strftime("%Y-%m-%d",a.vencimento) <= ? ORDER BY a.vencimento ASC''', (memini, memfim))  
            sqlres=cursor.fetchall()
-           cursor.execute(f'''SELECT b.codigo,d.nome,b.pagamento,b.valpagar,b.documento,b.tparcela,b.vencimento FROM  contas b, fornecedor d  WHERE b.codigo = d.codigo AND strftime("%Y-%m-%d",b.vencimento) >= '{memini}' AND strftime("%Y-%m-%d",b.vencimento) <='{memfim}' ORDER BY b.vencimento ASC''')  
+           cursor.execute('''SELECT b.codigo,d.nome,b.pagamento,b.valpagar,b.documento,b.tparcela,b.vencimento FROM  contas b, fornecedor d  WHERE b.codigo = d.codigo AND strftime("%Y-%m-%d",b.vencimento) >= ? AND strftime("%Y-%m-%d",b.vencimento) <= ? ORDER BY b.vencimento ASC''', (memini, memfim))  
            sqlres1=cursor.fetchall()
            
        else:
-           cursor.execute(f'''SELECT a.codigo,c.nome,a.pagamento,a.valpagar,a.documento,a.tparcela,a.vencimento FROM  contasrec a, cliente c   WHERE a.codigo = c.codigo AND  strftime("%Y-%m-%d",a.vencimento) >= '{memini}' AND strftime("%Y-%m-%d",a.vencimento) <='{memfim}' ORDER BY a.vencimento DESC''')  
+           cursor.execute('''SELECT a.codigo,c.nome,a.pagamento,a.valpagar,a.documento,a.tparcela,a.vencimento FROM  contasrec a, cliente c   WHERE a.codigo = c.codigo AND  strftime("%Y-%m-%d",a.vencimento) >= ? AND strftime("%Y-%m-%d",a.vencimento) <= ? ORDER BY a.vencimento DESC''', (memini, memfim))  
            sqlres=cursor.fetchall()
-           cursor.execute(f'''SELECT b.codigo,d.nome,b.pagamento,b.valpagar,b.documento,b.tparcela,b.vencimento FROM  contas b, fornecedor d  WHERE b.codigo = d.codigo AND strftime("%Y-%m-%d",b.vencimento) >= '{memini}' AND strftime("%Y-%m-%d",b.vencimento) <='{memfim}' ORDER BY b.vencimento DESC''')  
+           cursor.execute('''SELECT b.codigo,d.nome,b.pagamento,b.valpagar,b.documento,b.tparcela,b.vencimento FROM  contas b, fornecedor d  WHERE b.codigo = d.codigo AND strftime("%Y-%m-%d",b.vencimento) >= ? AND strftime("%Y-%m-%d",b.vencimento) <= ? ORDER BY b.vencimento DESC''', (memini, memfim))  
            sqlres1=cursor.fetchall()
           
        if len(sqlres) == 0:
@@ -643,24 +643,24 @@ def gerapdat(event):
       cursor = banco.cursor()
       try:
         if escolhido1 == "A" and dataini.get()=="":
-          cursor.execute(f'''SELECT a.codigo,b.nome,a.compra,a.vencimento,a.descricao,a.pagamento,
+          cursor.execute('''SELECT a.codigo,b.nome,a.compra,a.vencimento,a.descricao,a.pagamento,
                                     a.valpagar,a.documento,a.tparcela,a.inclusao
-                                    FROM  contasrec a, cliente b WHERE a.codigo = b.codigo  AND a.pagamento='' AND strftime("%Y-%m-%d",a.vencimento) < '{data}' ORDER BY a.vencimento ASC''')
+                                    FROM  contasrec a, cliente b WHERE a.codigo = b.codigo  AND a.pagamento='' AND strftime("%Y-%m-%d",a.vencimento) < ? ORDER BY a.vencimento ASC''', (data,))
    
         elif escolhido1=="D" and dataini.get()=="":
-          cursor.execute(f'''SELECT a.codigo,b.nome,a.compra,a.vencimento,a.descricao,a.pagamento,
+          cursor.execute('''SELECT a.codigo,b.nome,a.compra,a.vencimento,a.descricao,a.pagamento,
                                     a.valpagar,a.documento,a.tparcela,a.inclusao
-                                    FROM  contasrec a, cliente b WHERE a.codigo = b.codigo  AND a.pagamento='' AND strftime("%Y-%m-%d",a.vencimento) < '{data}' ORDER BY a.vencimento DESC''')
+                                    FROM  contasrec a, cliente b WHERE a.codigo = b.codigo  AND a.pagamento='' AND strftime("%Y-%m-%d",a.vencimento) < ? ORDER BY a.vencimento DESC''', (data,))
           
         elif escolhido1 == "A" and dataini.get()!="":
            cursor.execute(f'''SELECT a.codigo,b.nome,a.compra,a.vencimento,a.descricao,a.pagamento,
                                     a.valpagar,a.documento,a.tparcela,a.inclusao
-                                    FROM  contasrec a, cliente b WHERE a.codigo = b.codigo AND a.pagamento='' AND strftime("%Y-%m-%d",a.vencimento) >= '{memini}' AND strftime("%Y-%m-%d",a.vencimento) <='{memfim}' ORDER BY a.vencimento ASC''')  
+                                    FROM  contasrec a, cliente b WHERE a.codigo = b.codigo AND a.pagamento='' AND strftime("%Y-%m-%d",a.vencimento) >= ? AND strftime("%Y-%m-%d",a.vencimento) <= ? ORDER BY a.vencimento ASC''', (memini, memfim))  
         
         else:
-           cursor.execute(f'''SELECT a.codigo,b.nome,a.compra,a.vencimento,a.descricao,a.pagamento,
+           cursor.execute('''SELECT a.codigo,b.nome,a.compra,a.vencimento,a.descricao,a.pagamento,
                                     a.valpagar,a.documento,a.tparcela,a.inclusao
-                                    FROM  contasrec a, cliente b WHERE a.codigo = b.codigo  AND a.pagamento='' AND strftime("%Y-%m-%d",a.vencimento) >= '{memini}' AND strftime("%Y-%m-%d",a.vencimento) <='{memfim}' ORDER BY a.vencimento DESC''')  
+                                    FROM  contasrec a, cliente b WHERE a.codigo = b.codigo  AND a.pagamento='' AND strftime("%Y-%m-%d",a.vencimento) >= ? AND strftime("%Y-%m-%d",a.vencimento) <= ? ORDER BY a.vencimento DESC''', (memini, memfim))  
 
       
         
@@ -698,7 +698,7 @@ def gerapdf2(event):
    #escolhido=escolha.get()
    escolhido=variaveis1.setescolhido(escolha.get())
    escolhido=variaveis1.getescolhido()
-   nomemem1= nomemem.get()
+   #nomemem1= nomemem.get()
    
    #escolhido1=escolha1.get()   
    try: 
@@ -707,11 +707,13 @@ def gerapdf2(event):
       #nomemem1=nomemem1+"%"
       #nome ou codigo
       try:
-         nomemem1= nomemem.get()
-         nomemem1="%"+nomemem1+"%"
-         cursor.execute(f'''SELECT a.codigo,b.nome,a.compra,a.vencimento,a.descricao,a.pagamento,
+         #nomemem1= nomemem.get()
+         #nomemem1="%"+nomemem1+"%"
+         nomemem1= nomemem.get().strip()
+         nomemem1= f"%{nomemem1}%"
+         cursor.execute('''SELECT a.codigo,b.nome,a.compra,a.vencimento,a.descricao,a.pagamento,
                                     a.valpagar,a.documento,a.tparcela,a.inclusao
-                                    FROM  contasrec a, cliente b WHERE a.codigo = b.codigo  AND b.nome LIKE '{nomemem1}' ORDER BY b.nome ASC''')
+                                    FROM  contasrec a, cliente b WHERE a.codigo = b.codigo  AND b.nome LIKE ? ORDER BY b.nome ASC''', (nomemem1,))
             
      
 
@@ -1471,9 +1473,9 @@ def verchave(event):
   documentomem=tela.documento.get()
   tparcelamem=tela.tparcela.get()
 
-  sql=f'''SELECT a.codigo,b.nome,a.documento,a.tparcela,a.compra,a.vencimento,a.descricao,a.pagamento,
+  sql='''SELECT a.codigo,b.nome,a.documento,a.tparcela,a.compra,a.vencimento,a.descricao,a.pagamento,
                                     a.valpagar,a.inclusao
-                                    FROM  contasrec a, cliente b WHERE a.codigo = b.codigo  AND a.codigo = '{codigomem}' AND a.documento = '{documentomem}' AND a.tparcela = '{tparcelamem}' '''
+                                    FROM  contasrec a, cliente b WHERE a.codigo = b.codigo  AND a.codigo = ? AND a.documento = ? AND a.tparcela = ?'''
         
   mensagem="Contas"        
   sqlres=lertabela1(sql,codigomem,documentomem,tparcelamem,manutencao,mensagem,opcao)
@@ -2317,14 +2319,11 @@ def alteracaocontasrec():
 
            sql = '''
                UPDATE contasrec 
-               SET codigo = ?,
-                  documento = ?,
-                  tparcela = ?,
-                  compra = ?,
+               SET compra = ?,
                   vencimento = ?,
                   descricao = ?,
                   pagamento = ?,
-                  valpagar = ?
+                  valpagar = ?,
                   inclusao = ?
                WHERE codigo = ? AND documento = ? AND tparcela = ?
             '''
@@ -2332,15 +2331,23 @@ def alteracaocontasrec():
             # Atenção: a tupla precisa conter TODOS os valores na ordem exata dos '?' 
             # (os 8 primeiros para o SET e os 3 últimos para o WHERE)
            dados = (
-               codigomem, documentomem, tparcelamem, compramem, vencimentomem,
+               compramem, vencimentomem,
                descricaomem, pagamentomem, valpagarmem, inclusaomem,  # Valores do SET
                codigomem, documentomem, tparcelamem       # Valores do WHERE
            )
 
-           cursor.execute(sql, dados)                                      
+           cursor.execute(sql, dados)
+           afetados = cursor.rowcount  #pode usar no UPDATE e DELETE desssa forma não use select
+           # para ver se codigo existe, um acesso a menos no Banco de dados
+
+           if afetados == 0:
+               messagebox1("Atenção", "Código não encontrado.", manutencao)
+           else:
+               messagebox1("registro ALTERADO com sucesso",manutencao)  
+
            banco.commit()
            cursor.close()     
-           messagebox1("registro Alterado com sucesso",manutencao)
+           #messagebox1("registro Alterado com sucesso",manutencao)
            limpacamposcontasrec()   
            tela.codigo.focus()
       except Error as ex:
@@ -2428,7 +2435,14 @@ def exclusaocontasrec():
         cursor = banco.cursor()
         
         try:
-           cursor.execute(f"DELETE  FROM contasrec WHERE codigo = '{codigomem}' AND documento= '{documentomem}' AND tparcela='{tparcelamem}'")
+           cursor.execute("DELETE  FROM contasrec WHERE codigo = ?  AND documento= ? AND tparcela= ?", (codigomem, documentomem,tparcelamem))
+           afetados = cursor.rowcount  #pode usar no UPDATE e DELETE desssa forma não use select
+           # para ver se codigo existe, um acesso a menos no Banco de dados
+
+           if afetados == 0:
+               messagebox1("Atenção", "Código não encontrado.", manutencao)
+           else:
+               messagebox1("registro ALTERADO com sucesso",manutencao)  
            banco.commit()
            cursor.close()     
            messagebox1("Registro Excluido com sucesso",manutencao)
@@ -2496,12 +2510,12 @@ def consultacompraopcao(event):
       cursor = banco.cursor()
       try:
         if escolhido == "A":
-          cursor.execute(f'''SELECT a.codigo,b.nome,a.compra,a.vencimento,a.descricao,a.pagamento,
+          cursor.execute('''SELECT a.codigo,b.nome,a.compra,a.vencimento,a.descricao,a.pagamento,
                                     a.valpagar,a.documento,a.tparcela,a.inclusao
                                     FROM  contasrec a, cliente b WHERE a.codigo = b.codigo   ORDER BY a.compra ASC''')
    
         else:
-          cursor.execute(f'''SELECT a.codigo,b.nome,a.compra,a.vencimento,a.descricao,a.pagamento,
+          cursor.execute('''SELECT a.codigo,b.nome,a.compra,a.vencimento,a.descricao,a.pagamento,
                                     a.valpagar,a.documento,a.tparcela,a.inclusao
                                     FROM  contasrec a, cliente b WHERE a.codigo = b.codigo  ORDER BY a.compra DESC''')
         sqlres=cursor.fetchall()

@@ -213,7 +213,7 @@ def lertabela1(sql,codigomem,documentomem,tparcelamem,manutencao,mensagem,opcao=
        
    
    try:
-       cursor.execute(sql)
+       cursor.execute(sql,(codigomem,documentomem,tparcelamem))
        sqlres=cursor.fetchall()
        cursor.close() 
        if len(sqlres) == 0: 
