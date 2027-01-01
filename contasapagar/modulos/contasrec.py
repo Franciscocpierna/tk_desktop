@@ -763,11 +763,11 @@ def gerapd1(event):
       cursor = banco.cursor()
       try:
         if escolhido1 == "A":
-           cursor.execute(f'''SELECT a.codigo,b.nome,a.compra,a.vencimento,a.descricao,a.pagamento,
+           cursor.execute('''SELECT a.codigo,b.nome,a.compra,a.vencimento,a.descricao,a.pagamento,
                                     a.valpagar,a.documento,a.tparcela,a.inclusao
                                     FROM  contasrec a, cliente b WHERE a.codigo = b.codigo   ORDER BY a.codigo ASC''')
         else:
-           cursor.execute(f'''SELECT a.codigo,b.nome,a.compra,a.vencimento,a.descricao,a.pagamento,
+           cursor.execute('''SELECT a.codigo,b.nome,a.compra,a.vencimento,a.descricao,a.pagamento,
                                     a.valpagar,a.documento,a.tparcela,a.inclusao
                                     FROM  contasrec a, cliente b WHERE a.codigo = b.codigo   ORDER BY a.codigo DESC''')
 
@@ -908,11 +908,11 @@ def gerapdf(event):
       cursor = banco.cursor()
       try:
         if escolhido1 == "A":
-           cursor.execute(f'''SELECT a.codigo,b.nome,a.compra,a.vencimento,a.descricao,a.pagamento,
+           cursor.execute('''SELECT a.codigo,b.nome,a.compra,a.vencimento,a.descricao,a.pagamento,
                                     a.valpagar,a.documento,a.tparcela,a.inclusao 
                                     FROM  contasrec a, cliente b WHERE a.codigo = b.codigo   ORDER BY b.nome ASC''')
         else:
-           cursor.execute(f'''SELECT a.codigo,b.nome,a.compra,a.vencimento,a.descricao,a.pagamento,
+           cursor.execute('''SELECT a.codigo,b.nome,a.compra,a.vencimento,a.descricao,a.pagamento,
                                     a.valpagar,a.documento,a.tparcela,a.inclusao
                                     FROM  contasrec a, cliente b WHERE a.codigo = b.codigo   ORDER BY b.nome DESC''')
 
@@ -1402,7 +1402,7 @@ def vercliente(event):
    
    #
    codigomem=tela.codigo.get()         
-   sql=  f"SELECT nome FROM cliente WHERE codigo = '{codigomem}'"  
+   sql=  f"SELECT nome FROM cliente WHERE codigo = ?"  
    mensagem="cliente"       
    
    
